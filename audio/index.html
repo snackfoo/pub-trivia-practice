@@ -78,7 +78,7 @@ textarea{min-height:200px;font:13px ui-monospace,monospace}
   <p class="status" id="status">Looking up clips…</p>
   <div id="rows"></div>
   <div class="score" id="score"></div>
-  <section class="gen" id="gen">
+  <section class="gen" id="gen" hidden>
     <h2>Make a new round</h2>
     <p>This asks Claude (your own account, free works) to write a round in this league's style, then you paste its answer back here. Rounds you add are kept in this browser.</p>
     <label for="gTheme">Theme (leave blank and Claude picks one)</label>
@@ -92,7 +92,7 @@ textarea{min-height:200px;font:13px ui-monospace,monospace}
     <textarea id="json" placeholder="Paste the whole reply here. Extra text around the round is fine."></textarea>
     <div class="bar"><button class="main" id="load">3. Add this round</button><span class="err" id="jsonErr"></span></div>
   </section>
-  <section class="gen">
+  <section class="gen" id="share" hidden>
     <h2>Share rounds with teammates</h2>
     <p>Rounds at the top of the page are shared: everyone who opens this site sees them. Rounds you add here stay in your browser until they're added to the site. To share one, copy it and send it as text; a teammate can paste it into step 2 above, or it can be added to the site for everyone.</p>
     <div class="bar"><button id="shareCur">Copy this round</button><button id="delCur" hidden>Remove this round</button><span class="small-note" id="shareMsg"></span></div>
