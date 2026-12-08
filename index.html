@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pub trivia practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0d1f19);--paper:light-dark(#fffdf6,#14302a);--ink:light-dark(#14211c,#eef1e8);--mute:light-dark(#5d6b64,#a9b8b0);--line:light-dark(#ddd5bf,#2c4a40);--brass:#e2b33c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:#12352b;color:#f7f3e8;padding:36px max(5vw,16px) 28px}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "Archivo Black",Impact,sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;color:#d5dfd8}
+main{max-width:960px;margin:0 auto;padding:24px max(4vw,12px) 60px}
+h2{font:400 20px "Archivo Black",sans-serif;margin:28px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass);outline:none}
+a.card b{display:block;font-size:18px}
+a.card span{color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:14px;margin-top:36px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pub trivia practice</h1>
+  <p>Practice rounds in the style of NYC Trivia League nights: themed rounds, a list round, tiebreakers, a picture round and an audio round. The theme is always shown up front, like at the bar.</p>
+</header>
+<main>
+  <h2>Questions</h2>
+  <div class="grid">
+    <a class="card" href="quiz/"><b>Themed rounds</b><span>Eight questions per round, two minutes each.</span></a>
+    <a class="card" href="quiz/#list"><b>List round</b><span>Name 8 of 10 in six minutes.</span></a>
+    <a class="card" href="quiz/#tie"><b>Tiebreakers</b><span>Big-number estimates, scored by how close you land.</span></a>
+  </div>
+  <h2>Audio</h2>
+  <div class="grid">
+    <a class="card" href="audio/"><b>Audio rounds</b><span>Eight 30-second clips; name the artist. Needs sound on.</span></a>
+  </div>
+  <h2>Pictures</h2>
+  <div class="grid">
+    <a class="card" href="pictures/outlines.html"><b>Hidden “land”</b><span>Eight country outlines.</span></a>
+    <a class="card" href="pictures/flags.html"><b>Flags with animals</b><span>Ten flags; name the country.</span></a>
+  </div>
+  <footer>Your answers and scores are saved in your own browser only.</footer>
+</main>
+</body>
+</html>

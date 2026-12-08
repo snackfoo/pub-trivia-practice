@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio round · Pub trivia practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pub quiz answer sheet next to a jukebox; quick, plain, a bit loud.
+   IDEA: the paper answer sheet you hand in at the end of the audio round.
+   PICTURE: the numbered sheet itself, with a big play disc per track.
+   COLOUR and TYPE: pub green #12352b, brass #e2b33c, paper #f7f3e8; Archivo Black + Inter.
+   LAYOUT: one column, controls on top, eight rows, theme box and score at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0d1f19);--paper:light-dark(#fffdf6,#14302a);--ink:light-dark(#14211c,#eef1e8);--mute:light-dark(#5d6b64,#a9b8b0);--green:#12352b;--brass:#e2b33c;--line:light-dark(#ddd5bf,#2c4a40);--ok:#2f8a4f;--no:#b8432f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--green);color:#f7f3e8;padding:28px max(5vw,16px) 24px}
+h1{font:400 clamp(30px,5vw,46px)/1.05 "Archivo Black",Impact,sans-serif;margin:0 0 6px;text-wrap:balance}
+.crumb a{color:var(--brass);font-weight:600;text-decoration:none}.crumb{margin:0 0 8px!important}
+header p{margin:0;max-width:62ch;color:#d5dfd8}
+.themeline{font-size:clamp(19px,2.6vw,24px);color:#f7f3e8!important;margin:4px 0 6px!important}.themeline b{color:var(--brass)}
+#picker button{min-height:36px;font-size:14px}#picker button.sel{background:#f7f3e8;color:#12352b}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.main{background:var(--brass);border-color:var(--brass);color:#1b1404}
+header button{background:transparent;color:#f7f3e8;border-color:#3d6355}
+header button.main{background:var(--brass);color:#1b1404}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,12px) 60px}
+.status{font-size:14px;color:var(--mute);margin:0 0 12px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row.now{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
+.disc{width:64px;height:64px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle,var(--brass) 0 9px,#111 10px 22px,#2a2a2a 23px 24px,#111 25px);color:#fff;font:400 20px "Archivo Black",sans-serif;position:relative}
+.disc span{position:absolute;inset:auto 0 -2px 0;font-size:12px;color:var(--mute)}
+.disc.playing{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc.playing{animation:none;box-shadow:0 0 0 3px var(--brass)}}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.top b{font-family:"Archivo Black",sans-serif;font-weight:400}
+.small{display:flex;flex-wrap:wrap;gap:6px}
+.small button{min-height:36px;padding:0 10px;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+input,textarea{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{margin-top:8px;font-size:15px;color:var(--mute)}
+.ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.mk{min-height:36px;padding:0 10px;font-size:14px}
+.mk.on.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.on.n{background:var(--no);border-color:var(--no);color:#fff}
+.err{color:var(--no);font-size:14px}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--brass)}
+.gen h2{font:400 22px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}.gen label{display:block;font-weight:600;margin:12px 0 4px}
+.gen .bar{margin-top:10px}.small-note{font-size:14px;color:var(--mute)}
+a.btn{display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--brass);background:var(--brass);color:#1b1404;text-decoration:none}
+.theme,.score,.gen,details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.score{font:400 28px "Archivo Black",sans-serif}
+.score small{display:block;font:15px Inter,sans-serif;color:var(--mute)}
+textarea{min-height:200px;font:13px ui-monospace,monospace}
+@media(max-width:600px){.row{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <p class="crumb"><a href="../">← All rounds</a></p>
+  <h1 id="title">Audio round</h1>
+  <p class="themeline">Theme: <b id="themeName"></b></p>
+  <p id="intro"></p>
+  <div class="bar" id="picker"></div>
+  <div class="bar">
+    <button class="main" id="playAll">Play the whole round</button>
+    <button id="stop">Stop</button>
+    <button id="revealAll">Reveal all answers</button>
+    <button id="reset">Clear my answers</button>
+  </div>
+</header>
+<main>
+  <p class="status" id="status">Looking up clips…</p>
+  <div id="rows"></div>
+  <div class="score" id="score"></div>
+  <section class="gen" id="gen">
+    <h2>Make a new round</h2>
+    <p>This asks Claude (your own account, free works) to write a round in this league's style, then you paste its answer back here. Rounds you add are kept in this browser.</p>
+    <label for="gTheme">Theme (leave blank and Claude picks one)</label>
+    <input id="gTheme" placeholder="e.g. Destruction, Greek and Roman gods, hidden body parts" autocomplete="off">
+    <div class="bar">
+      <a class="btn main" id="gOpen" href="https://claude.ai/new" target="_blank" rel="noopener">1. Ask Claude</a>
+      <button id="gCopy">Or copy the request</button>
+    </div>
+    <p class="small-note">If Claude opens without the request filled in, press "copy the request" and paste it into the chat.</p>
+    <label for="json">2. Paste Claude's answer</label>
+    <textarea id="json" placeholder="Paste the whole reply here. Extra text around the round is fine."></textarea>
+    <div class="bar"><button class="main" id="load">3. Add this round</button><span class="err" id="jsonErr"></span></div>
+  </section>
+  <section class="gen">
+    <h2>Share rounds with teammates</h2>
+    <p>Rounds at the top of the page are shared: everyone who opens this site sees them. Rounds you add here stay in your browser until they're added to the site. To share one, copy it and send it as text; a teammate can paste it into step 2 above, or it can be added to the site for everyone.</p>
+    <div class="bar"><button id="shareCur">Copy this round</button><button id="delCur" hidden>Remove this round</button><span class="small-note" id="shareMsg"></span></div>
+    <textarea id="shareBox" hidden readonly></textarea>
+  </section>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+let ROUNDS = [];
+
+const $ = id => document.getElementById(id);
+const au = $('au');
+let R, S, cur = -1, chain = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^the /,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'');
+const close = (a,b) => { a=norm(a); b=norm(b); if(!a||!b) return false; if(a===b||b.includes(a)&&a.length>3||a.includes(b)) return true; return lev(a,b) <= Math.max(1, Math.floor(b.length/6)); };
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+
+function store(){ try{ localStorage.setItem('ar:'+R.id, JSON.stringify(S)); }catch(e){} }
+function restore(){ try{ return JSON.parse(localStorage.getItem('ar:'+R.id)) }catch(e){ return null } }
+
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb='cb'+Math.random().toString(36).slice(2), s=document.createElement('script');
+    const done=()=>{clearTimeout(t);delete window[cb];s.remove();};
+    const t=setTimeout(()=>{done();rej(new Error('timeout'))},9000);
+    window[cb]=d=>{done();res(d)};
+    s.onerror=()=>{done();rej(new Error('blocked'))};
+    s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;
+    document.head.appendChild(s);
+  });
+}
+function pick(list, t, a, n){
+  const okA = x => norm(a(x)).includes(norm(t.artist).slice(0,6));
+  const okS = x => norm(n(x)).includes(norm(t.song).slice(0,6));
+  return list.find(x=>okA(x)&&okS(x)) || list.find(okA);
+}
+async function findClip(t){
+  const q = t.search || (t.artist+' '+t.song);
+  try{
+    const d = await jsonp('https://itunes.apple.com/search?entity=song&limit=15&country=US&term='+encodeURIComponent(q));
+    const hit = pick((d.results||[]).filter(x=>x.previewUrl), t, x=>x.artistName, x=>x.trackName);
+    if(hit) return hit.previewUrl;
+  }catch(e){}
+  try{
+    const d = await jsonp('https://api.deezer.com/search?output=jsonp&q='+encodeURIComponent(q));
+    const hit = pick((d.data||[]).filter(x=>x.preview), t, x=>x.artist&&x.artist.name, x=>x.title);
+    if(hit) return hit.preview;
+  }catch(e){}
+  return null;
+}
+
+function render(){
+  $('title').textContent = R.title;
+  $('themeName').textContent = R.theme;
+  const main = R.ask==='song' ? 'song' : 'artist', other = main==='song' ? 'artist' : 'song';
+  $('intro').textContent = `${R.tracks.length} clips of 30 seconds. Name the ${main} for a point; the ${other} is a bonus point.`;
+  $('delCur').hidden = !custom().some(c=>c.id===R.id);
+  $('picker').innerHTML = all().map((r,i)=>`<button data-round="${i}" class="${r.id===R.id?'sel':''}">${esc(r.title)}</button>`).join('');
+  $('rows').innerHTML = R.tracks.map((t,i)=>`
+   <div class="row" id="r${i}">
+    <button class="disc" data-play="${i}" aria-label="Play clip ${i+1}">${i+1}<span></span></button>
+    <div>
+      <div class="top"><b>Track ${i+1}</b>
+        <div class="small">
+          <button data-back="${i}">Back 10s</button>
+          <button data-hint="${i}"${t.hint?'':' hidden'}>Hint</button>
+          <button data-rev="${i}">Reveal</button>
+        </div></div>
+      <div class="prog"><i id="p${i}"></i></div>
+      <div class="fields">
+        <input data-f="a" data-i="${i}" placeholder="Artist${R.ask==='song'?' (bonus)':''}" aria-label="Artist, track ${i+1}" autocomplete="off">
+        <input data-f="s" data-i="${i}" placeholder="Song${R.ask==='song'?'':' (bonus)'}" aria-label="Song, track ${i+1}" autocomplete="off">
+      </div>
+      <div class="hint" id="h${i}" hidden></div>
+      <div class="ans" id="a${i}" hidden></div>
+      <div class="err" id="e${i}"></div>
+    </div></div>`).join('');
+  document.querySelectorAll('[data-f]').forEach(el=>{ el.value = S.g[el.dataset.i][el.dataset.f]||''; });
+  R.tracks.forEach((_,i)=>{ if(S.h[i]) showHint(i); if(S.r[i]) reveal(i); });
+  score();
+}
+function showHint(i){ S.h[i]=true; const h=$('h'+i); h.hidden=false; h.textContent='Hint: '+R.tracks[i].hint; store(); }
+function reveal(i){
+  const t=R.tracks[i], g=S.g[i];
+  S.r[i]=true;
+  if(S.m[i].a==null) S.m[i].a = close(g.a, t.artist);
+  if(S.m[i].s==null) S.m[i].s = close(g.s, t.song);
+  const a=$('a'+i); a.hidden=false;
+  a.innerHTML = `<div><b>${esc(t.artist)}</b>, “${esc(t.song)}”${t.year?' ('+esc(t.year)+')':''}</div>
+    <div class="small">
+     <button class="mk y ${S.m[i].a?'on':''}" data-mk="${i}" data-k="a" data-v="1">Artist right</button>
+     <button class="mk n ${S.m[i].a?'':'on'}" data-mk="${i}" data-k="a" data-v="0">Artist wrong</button>
+     <button class="mk y ${S.m[i].s?'on':''}" data-mk="${i}" data-k="s" data-v="1">Song right</button>
+     <button class="mk n ${S.m[i].s?'':'on'}" data-mk="${i}" data-k="s" data-v="0">Song wrong</button>
+    </div>`;
+  store(); score();
+}
+function score(){
+  const n=R.tracks.length, songMain = R.ask==='song';
+  if(!S.r.some(Boolean)){ $('score').innerHTML=`0 / ${n}<small>Reveal answers to score. Typed answers are checked loosely; fix any mark with the buttons.</small>`; return; }
+  let a=0,s=0; S.m.forEach((m,i)=>{ if(S.r[i]){ a+=m.a?1:0; s+=m.s?1:0; } });
+  const main = songMain?s:a, bonus = songMain?a:s;
+  $('score').innerHTML=`${main} / ${n}<small>${songMain?'Songs':'Artists'} ${main}/${n}, plus ${bonus} bonus ${songMain?'artist':'song'} point${bonus===1?'':'s'}</small>`;
+}
+
+const URLS=[];
+async function lookup(){
+  let ok=0, bad=0;
+  await Promise.all(R.tracks.map(async (t,i)=>{
+    const u = await findClip(t); URLS[i]=u;
+    if(u) ok++; else { bad++; $('e'+i).textContent='No clip found for this track. Try reloading, or check your connection.'; }
+  }));
+  $('status').textContent = bad===0 ? `All ${ok} clips ready. Press a record to play one, or play the whole round.`
+    : (ok===0 ? 'No clips could be loaded. This page needs an internet connection and must be opened in a normal browser tab (not a preview pane).' : `${ok} clips ready, ${bad} missing.`);
+}
+
+function play(i){
+  if(!URLS[i]) return;
+  if(cur===i && !au.paused){ au.pause(); return; }
+  if(cur!==i){ au.src=URLS[i]; cur=i; }
+  au.play().catch(()=>{ $('e'+i).textContent='The browser blocked playback; press the record again.'; });
+}
+function mark(){
+  document.querySelectorAll('.disc').forEach(d=>d.classList.toggle('playing', +d.dataset.play===cur && !au.paused));
+  document.querySelectorAll('.row').forEach((r,i)=>r.classList.toggle('now', i===cur));
+}
+au.addEventListener('play',mark); au.addEventListener('pause',mark);
+au.addEventListener('timeupdate',()=>{ if(cur<0) return; const p=$('p'+cur); if(p&&au.duration) p.style.width=(100*au.currentTime/au.duration)+'%'; });
+au.addEventListener('ended',()=>{ mark(); if(chain){ let n=cur+1; while(n<R.tracks.length && !URLS[n]) n++; if(n<R.tracks.length){ setTimeout(()=>{ if(chain){ play(n); $('r'+n).scrollIntoView({behavior:'smooth',block:'center'}); } },4000); } else chain=false; } });
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.play!=null){ chain=false; play(+d.play); }
+  else if(d.back!=null){ if(cur===+d.back) au.currentTime=Math.max(0,au.currentTime-10); }
+  else if(d.hint!=null) showHint(+d.hint);
+  else if(d.rev!=null) reveal(+d.rev);
+  else if(d.mk!=null){ S.m[+d.mk][d.k] = d.v==='1'; reveal(+d.mk); }
+  else if(d.round!=null){ start(all()[+d.round]); }
+});
+$('playAll').onclick=()=>{ chain=true; let n=0; while(n<R.tracks.length&&!URLS[n]) n++; if(n<R.tracks.length){ cur=-1; play(n); $('r'+n).scrollIntoView({behavior:'smooth',block:'center'}); } };
+$('stop').onclick=()=>{ chain=false; au.pause(); };
+$('revealAll').onclick=()=>{ chain=false; au.pause(); R.tracks.forEach((_,i)=>reveal(i)); };
+$('reset').onclick=()=>{ S=fresh(); render(); };
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.f){ S.g[el.dataset.i][el.dataset.f]=el.value; store(); }
+});
+function custom(){ try{ return JSON.parse(localStorage.getItem('ar:custom'))||[]; }catch(e){ return []; } }
+function saveCustom(list){ try{ localStorage.setItem('ar:custom', JSON.stringify(list)); }catch(e){} }
+function all(){ return ROUNDS.concat(custom()); }
+function parseRound(txt){
+  txt = String(txt).replace(/```(json)?/g,'');
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if(a<0||b<a) throw new Error('no round found in the pasted text');
+  const r = JSON.parse(txt.slice(a,b+1));
+  if(!Array.isArray(r.tracks)||!r.tracks.length) throw new Error('the round has no tracks');
+  r.tracks = r.tracks.filter(t=>t&&t.artist&&t.song).map(t=>({artist:String(t.artist), song:String(t.song), year:t.year?String(t.year):'', hint:t.hint?String(t.hint):'', search:t.search?String(t.search):undefined}));
+  if(!r.tracks.length) throw new Error('each track needs an artist and a song');
+  r.theme = String(r.theme||r.title||'Mystery');
+  r.title = String(r.title||r.theme);
+  r.ask = r.ask==='song' ? 'song' : 'artist';
+  r.id = 'c-'+norm(r.title).slice(0,24)+'-'+norm(r.tracks.map(t=>t.artist).join('')).slice(0,12);
+  return r;
+}
+function request(){
+  const theme = $('gTheme').value.trim();
+  const used = all().flatMap(r=>r.tracks.map(t=>`${t.artist} - ${t.song}`));
+  return `Write one practice audio round for a New York City pub trivia night (NYC Trivia League style).
+
+Theme: ${theme ? theme : 'pick a fresh theme yourself. Short, punny or wordplay themes are welcome (past examples: "Destruction", "Greek and Roman Gods", "Hidden Lions & Lambs").'}
+
+How the real rounds work:
+- The theme is announced up front. 8 songs play one at a time; players write only the ARTIST.
+- Each song links to the theme through the artist's name OR the song title; mix both. Example for Greek and Roman Gods: Omar Apollo, Eminem "Zeus", Artemas, Diana Ross, Coldplay "Atlas".
+- Mostly big, recognizable hits, spread across eras: a couple from the 1970s-80s, some 1990s-2010s, and 1-2 from 2023-2025. No jazz or standards.
+- Hints on only 3 or 4 tracks, short, like "Featured in <movie>", "On the GTA VI soundtrack", an album name, or a nod to an earlier answer in the round. A hint must never contain the artist's name.
+- Every song must be a real recording available on Apple Music. Double-check exact artist names and titles. Don't invent facts in hints.
+${used.length ? '- Do not use any of these songs: '+used.join('; ')+'.' : ''}
+
+Reply with only this JSON (hint is "" when there is none):
+{"title":"<theme>","theme":"<theme>","ask":"artist","tracks":[{"artist":"","song":"","year":1999,"hint":""}]}`;
+}
+function updateLink(){ $('gOpen').href = 'https://claude.ai/new?q='+encodeURIComponent(request()); }
+async function copyText(txt, msgEl, okMsg){
+  try{ await navigator.clipboard.writeText(txt); msgEl.textContent = okMsg; }
+  catch(e){ const box=$('shareBox'); box.hidden=false; box.value=txt; box.focus(); box.select(); msgEl.textContent='Copy the selected text below.'; }
+}
+$('gTheme').addEventListener('input', updateLink);
+$('gOpen').addEventListener('click', updateLink);
+$('gCopy').onclick=()=>copyText(request(), $('jsonErr'), 'Request copied. Paste it into a new Claude chat.');
+$('shareCur').onclick=()=>{ const {id, ...r} = R; copyText(JSON.stringify(r), $('shareMsg'), 'Round copied. Send it to your teammates.'); };
+$('delCur').onclick=()=>{ saveCustom(custom().filter(c=>c.id!==R.id)); try{ localStorage.removeItem('ar:'+R.id); }catch(e){} const rest=all(); if(rest.length) start(rest[rest.length-1]); else location.reload(); };
+$('load').onclick=()=>{
+  try{
+    const r = parseRound($('json').value);
+    saveCustom(custom().filter(c=>c.id!==r.id).concat([r]));
+    $('json').value=''; $('jsonErr').textContent='';
+    start(r); window.scrollTo({top:0, behavior:'smooth'});
+  }catch(err){ $('jsonErr').textContent='Could not add it: '+err.message; }
+};
+function fresh(){ return {g:R.tracks.map(()=>({a:'',s:''})), m:R.tracks.map(()=>({a:null,s:null})), r:[], h:[], }; }
+function start(r){
+  R=r; au.pause(); cur=-1; chain=false;
+  const old=restore(); S = old && old.g && old.g.length===R.tracks.length ? old : fresh();
+  try{ localStorage.setItem('ar:cur', R.id); }catch(e){}
+  URLS.length=0; render(); $('status').textContent='Looking up clips…'; lookup();
+}
+fetch('../data/audio-rounds.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+ .catch(()=>{ $('status').textContent='Could not load the shared rounds. Showing only rounds saved in this browser.'; return []; })
+ .then(list=>{
+  ROUNDS = list;
+  if(!all().length){ $('status').textContent='No rounds yet.'; return; }
+  let pick0 = ROUNDS.length ? ROUNDS.length-1 : 0; try{ const k=localStorage.getItem('ar:cur'); const j=all().findIndex(r=>r.id===k); if(j>=0) pick0=j; }catch(e){}
+  start(all()[pick0]); updateLink();
+ });
+}
+</script>
+</body>
+</html>

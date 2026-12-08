@@ -1,0 +1,76 @@
+{
+ "rounds": [
+  {
+   "name": "Hidden HAM",
+   "theme": "Every answer contains “HAM”.",
+   "qs": [
+    { "q": "Based on Ron Chernow's 2004 biography of the first US Treasury Secretary, what Lin-Manuel Miranda musical won 11 Tony Awards in 2016?", "a": "Hamilton", "d": "E" },
+    { "q": "Featuring the line “Something is rotten in the state of Denmark,” what Shakespeare tragedy follows a prince who avenges his father's murder by his uncle Claudius?", "a": "Hamlet", "d": "E" },
+    { "q": "Birthplace of Black Sabbath and home turf of TV's “Peaky Blinders,” what is the UK's second-largest city, which shares its name with Alabama's “Magic City”?", "a": "Birmingham", "d": "E" },
+    { "q": "George Michael and Andrew Ridgeley formed what duo, whose 1984 single “Last Christmas” finally reached No. 1 in the UK on New Year's Day 2021?", "a": "Wham!", "alt": [ "wham" ], "d": "E" },
+    { "q": "Nassau is the capital of what Atlantic island nation, whose name is thought to come from the Spanish “baja mar,” meaning “shallow sea”?", "a": "The Bahamas", "alt": [ "bahamas" ], "d": "M" },
+    { "q": "Carved on a black stone stele now in the Louvre, the “eye for an eye” law code of around 1754 BC is named for what Babylonian king?", "a": "Hammurabi", "alt": [ "hammurapi" ], "d": "M" },
+    { "q": "Home to the Elbphilharmonie concert hall and the clubs where the Beatles honed their act in the early 1960s, what German port city also lends its name to a classic sandwich?", "a": "Hamburg", "d": "M" },
+    { "q": "Named for the Greek afterlife paradise reserved for heroes, what Paris avenue runs from the Place de la Concorde to the Arc de Triomphe and is the Tour de France's traditional finish?", "a": "Champs-Élysées", "alt": [ "champs elysees", "avenue des champs elysees" ], "d": "M" }
+   ]
+  },
+  {
+   "name": "Dog Days",
+   "theme": "Every answer has something to do with dogs.",
+   "qs": [
+    { "q": "Awarded the 1904 Nobel Prize for his research on digestion, what Russian physiologist is best known for conditioning dogs to salivate at a signal?", "a": "Ivan Pavlov", "alt": [ "pavlov" ], "d": "M" },
+    { "q": "Charlie Brown's beagle imagines himself as a World War I flying ace battling the Red Baron from atop his doghouse. What is the beagle's name?", "a": "Snoopy", "d": "E" },
+    { "q": "The world's smallest dog breed, made famous in the 2000s by Paris Hilton's Tinkerbell, is named for which state in northern Mexico?", "a": "Chihuahua", "d": "E" },
+    { "q": "A stray mongrel picked up off the streets of Moscow became the first animal to orbit Earth, aboard Sputnik 2 in 1957. What was her name?", "a": "Laika", "d": "M" },
+    { "q": "Originally recorded by Big Mama Thornton in 1952, what song did Elvis Presley take to No. 1 in 1956, with the opening line “You ain't nothin' but a…”?", "a": "Hound Dog", "d": "E" },
+    { "q": "Al Pacino plays Sonny, who robs a Brooklyn bank to pay for his partner's gender-affirming surgery, in what 1975 Sidney Lumet film?", "a": "Dog Day Afternoon", "d": "M" },
+    { "q": "A sled dog led the final leg of the 1925 diphtheria serum run to Nome, Alaska, and a statue of him has stood in Central Park since that same year. What was his name?", "a": "Balto", "d": "M" },
+    { "q": "Edinburgh has a statue of a Skye terrier, Greyfriars ___, who is said to have guarded his master's grave for 14 years. What was the dog's name?", "a": "Bobby", "alt": [ "greyfriars bobby" ], "d": "H" }
+   ]
+  },
+  {
+   "name": "Hidden Trees",
+   "theme": "Every answer contains the name of a tree.",
+   "qs": [
+    { "q": "Partnered with Pikachu, what Pallet Town trainer was the lead of the Pokémon anime from 1997 until his farewell episodes in 2023?", "a": "Ash Ketchum", "alt": [ "ash" ], "d": "E" },
+    { "q": "Johnny Depp made his film debut in what 1984 Wes Craven horror film, where Freddy Krueger stalks teenagers in their dreams? A Nightmare on ___ Street.", "a": "Elm", "alt": [ "nightmare on elm street" ], "d": "E" },
+    { "q": "The son of “CHiPs” actor Robert Pine, who played Captain James T. Kirk in J.J. Abrams' 2009 “Star Trek” reboot?", "a": "Chris Pine", "alt": [ "pine" ], "d": "E" },
+    { "q": "Iowa's second-largest city has a huge Quaker Oats mill and lent its name to a 2011 Ed Helms comedy about an insurance convention. What is the city?", "a": "Cedar Rapids", "d": "H" },
+    { "q": "Will Smith and Jada Pinkett Smith's daughter had a 2010 hit with “Whip My Hair” and later co-hosted “Red Table Talk.” What is her first name?", "a": "Willow", "alt": [ "willow smith" ], "d": "E" },
+    { "q": "It made the Pilot organizer in 1996 and later the Treo smartphone, and HP bought it in 2010 for its webOS software. What company was it?", "a": "Palm", "alt": [ "palm inc", "palm computing" ], "d": "H" },
+    { "q": "Who played Dani in “Hocus Pocus” (1993) and Jane Burnham, Kevin Spacey's daughter, in “American Beauty” (1999)?", "a": "Thora Birch", "alt": [ "birch" ], "d": "H" },
+    { "q": "It ends with the offstage thud of axes after the merchant Lopakhin buys the family estate. What was Anton Chekhov's final play, from 1904?", "a": "The Cherry Orchard", "alt": [ "cherry orchard" ], "d": "M" }
+   ]
+  },
+  {
+   "name": "Play Ball: ___ball",
+   "theme": "Every answer is a word or phrase ending in “ball”.",
+   "qs": [
+    { "q": "Brad Pitt plays Oakland A's general manager Billy Beane in what 2011 film, adapted from a Michael Lewis book? ___ball.", "a": "Moneyball", "alt": [ "money" ], "d": "E" },
+    { "q": "Vince Vaughn's underdog gym takes on Ben Stiller's Globo Gym in what 2004 comedy, subtitled “A True Underdog Story”? ___ball.", "a": "Dodgeball", "alt": [ "dodge" ], "d": "E" },
+    { "q": "The Who's 1969 rock opera “Tommy” includes what hit about a “deaf, dumb and blind kid” who “sure plays a mean” game? ___ball Wizard.", "a": "Pinball", "alt": [ "pinball wizard", "pin" ], "d": "E" },
+    { "q": "Every November, America's best-known turkey brand staffs a Turkey Talk-Line for panicking Thanksgiving cooks. What is the brand? ___ball.", "a": "Butterball", "alt": [ "butter" ], "d": "E" },
+    { "q": "“Bringing Up Baby” and “It Happened One Night” belong to what fast-talking 1930s film genre built on battles of the sexes? ___ball comedy.", "a": "Screwball", "alt": [ "screwball comedy", "screw" ], "d": "M" },
+    { "q": "Whisky and soda over ice in a tall glass, this drink shares its name with an old railroad signal meaning “full speed ahead.” What is it? ___ball.", "a": "Highball", "alt": [ "high" ], "d": "H" },
+    { "q": "Based on a 1978 children's book, what 2009 animated film features a machine that makes food fall from the sky? Cloudy with a Chance of ___balls.", "a": "Meatballs", "alt": [ "meatball", "meat" ], "d": "E" },
+    { "q": "In baseball, what is the slang for a pitch thrown deliberately at the batter's head? ___ball.", "a": "Beanball", "alt": [ "bean" ], "d": "M" }
+   ]
+  }
+ ],
+ "lists": [
+  { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },
+  { "q": "Chile and Ecuador are the only South American countries that don't share a border with Brazil. Name any eight of the ten countries and territories that do.", "need": 8, "items": [ [ "Argentina" ], [ "Bolivia" ], [ "Colombia" ], [ "French Guiana", "guiana", "france" ], [ "Guyana" ], [ "Paraguay" ], [ "Peru" ], [ "Suriname", "surinam" ], [ "Uruguay" ], [ "Venezuela" ] ] },
+  { "q": "Name 8 of the 10 Canadian provinces.", "need": 8, "items": [ [ "Ontario" ], [ "Quebec" ], [ "British Columbia", "bc" ], [ "Alberta" ], [ "Manitoba" ], [ "Saskatchewan" ], [ "Nova Scotia" ], [ "New Brunswick" ], [ "Prince Edward Island", "pei" ], [ "Newfoundland and Labrador", "newfoundland", "labrador" ] ], "note": "Yukon, Northwest Territories and Nunavut are territories, not provinces." },
+  { "q": "Name 8 of the 9 Weasleys in Harry Potter: the parents and their seven children (first names).", "need": 8, "items": [ [ "Arthur" ], [ "Molly" ], [ "Bill", "william" ], [ "Charlie", "charles" ], [ "Percy" ], [ "Fred" ], [ "George" ], [ "Ron", "ronald" ], [ "Ginny", "ginevra" ] ] },
+  { "q": "Name 8 of the 13 original American colonies.", "need": 8, "items": [ [ "New Hampshire" ], [ "Massachusetts", "massachusetts bay" ], [ "Rhode Island" ], [ "Connecticut" ], [ "New York" ], [ "New Jersey" ], [ "Pennsylvania" ], [ "Delaware" ], [ "Maryland" ], [ "Virginia" ], [ "North Carolina" ], [ "South Carolina" ], [ "Georgia" ] ] }
+ ],
+ "tiebreakers": [
+  { "q": "Avengers: Endgame (2019): US and Canada opening-weekend gross, in dollars.", "a": 357115007, "u": "$", "src": "Box Office Mojo; still the domestic opening record." },
+  { "q": "Barbie (2023): US and Canada opening-weekend gross, in dollars.", "a": 162022044, "u": "$", "src": "Box Office Mojo; the record for a film directed by a woman." },
+  { "q": "How many people does Walmart employ worldwide?", "a": 2100000, "u": "", "src": "About 2.1 million, per Walmart's fiscal 2026 annual report. Company figure, rounded." },
+  { "q": "How many people did Amazon employ worldwide at the end of 2025 (full- and part-time)?", "a": 1576000, "u": "", "src": "About 1.58 million, Amazon's year-end 2025 filing. Company figure, rounded." },
+  { "q": "How many stations does the New York City subway have, by the MTA's official count?", "a": 472, "u": "", "src": "MTA counts 472; merging transfer complexes gives 423." },
+  { "q": "How tall is the Empire State Building to the tip of its antenna, in feet?", "a": 1454, "u": " ft", "src": "1,250 ft to the roof, 1,454 ft to the tip." },
+  { "q": "How long is the Brooklyn Bridge's main span between its towers, in feet?", "a": 1595, "u": " ft", "src": "1,595.5 ft; the longest suspension span in the world when it opened in 1883." }
+ ]
+}

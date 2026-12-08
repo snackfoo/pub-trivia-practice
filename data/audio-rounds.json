@@ -1,0 +1,34 @@
+[
+ {
+  "id": "round-3",
+  "title": "Heavenly Bodies",
+  "theme": "Heavenly Bodies",
+  "ask": "artist",
+  "tracks": [
+   { "artist": "Earth, Wind & Fire", "song": "September", "year": 1978, "hint": "Chicago band with a big horn section, led by Maurice White" },
+   { "artist": "SZA", "song": "Saturn", "year": 2024, "hint": "From Lana, the deluxe edition of SOS", "search": "SZA Saturn" },
+   { "artist": "Bonnie Tyler", "song": "Total Eclipse of the Heart", "year": 1983, "hint": "Welsh singer; written by Jim Steinman" },
+   { "artist": "Soundgarden", "song": "Black Hole Sun", "year": 1994, "hint": "Seattle grunge band, from Superunknown" },
+   { "artist": "Bananarama", "song": "Venus", "year": 1986, "hint": "British girl group covering a Shocking Blue hit", "search": "Bananarama Venus" },
+   { "artist": "The Weeknd", "song": "Starboy", "year": 2016, "hint": "Featuring the French duo in robot helmets", "search": "The Weeknd Starboy Daft Punk" },
+   { "artist": "Bruno Mars", "song": "Die With a Smile", "year": 2024, "hint": "A 2024 duet: name the partner whose stage name fits the theme", "search": "Lady Gaga Bruno Mars Die With a Smile" },
+   { "artist": "Katrina and the Waves", "song": "Walking on Sunshine", "year": 1985, "hint": "1985 feel-good staple of ads and movie trailers", "search": "Katrina and the Waves Walking on Sunshine" }
+  ]
+ },
+ {
+  "id": "round-4",
+  "title": "Animal Kingdom",
+  "theme": "Animal Kingdom",
+  "ask": "artist",
+  "tracks": [
+   { "artist": "Survivor", "song": "Eye of the Tiger", "year": 1982, "hint": "Featured in Rocky III" },
+   { "artist": "Arctic Monkeys", "song": "Do I Wanna Know?", "year": 2013, "hint": "Sheffield band, from AM" },
+   { "artist": "Chappell Roan", "song": "Pink Pony Club", "year": 2020, "hint": "A 2020 single that finally became a hit in 2025" },
+   { "artist": "Def Leppard", "song": "Pour Some Sugar on Me", "year": 1987, "hint": "Also from Sheffield, like the band two songs back; the drummer has one arm" },
+   { "artist": "Gorillaz", "song": "Feel Good Inc.", "year": 2005, "hint": "Cartoon band created by Damon Albarn and Jamie Hewlett" },
+   { "artist": "Duran Duran", "song": "Hungry Like the Wolf", "year": 1982, "hint": "Birmingham band; the video was shot in Sri Lanka" },
+   { "artist": "Billie Eilish", "song": "Birds of a Feather", "year": 2024, "hint": "From Hit Me Hard and Soft" },
+   { "artist": "Eagles", "song": "Hotel California", "year": 1977, "hint": "Los Angeles band; ends in a long twin-guitar solo", "search": "Eagles Hotel California" }
+  ]
+ }
+]

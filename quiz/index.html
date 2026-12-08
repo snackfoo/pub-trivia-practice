@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz · Pub trivia practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiz-night host, brisk and friendly; nothing between you and the question.
+   IDEA: the printed answer sheet the quizmaster hands out, with a kitchen timer beside it.
+   PICTURE: a big countdown ring that drains with the two minutes, the question set beside it.
+   COLOUR and TYPE: white sheet, black ink, tomato-red timer, ink-blue for marks; Barlow Condensed titles, Barlow body.
+   LAYOUT: tabs for the three round types, one card per question, stacked under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#121212,#f1f1ef);--mute:light-dark(#5d5d5d,#a5a8ad);--line:light-dark(#dcdcd6,#2c3038);--card:light-dark(#f4f4f0,#1a1d23);--red:light-dark(#e2412b,#ff6a52);--blue:light-dark(#1f3fa8,#8ea6ff);--ok:light-dark(#18794e,#4cc38a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:16px}
+.crumb{display:block;margin-bottom:6px;color:var(--blue);font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;border-radius:8px;cursor:pointer;font-weight:600}
+button:hover{background:var(--card)}
+button.on,button.pri{background:var(--ink);color:var(--bg)}
+button.ghost{border-color:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=text],select{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+input[type=text]:focus{border-color:var(--ink)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
+.ring{position:relative;width:100%;max-width:260px;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(44px,8vw,64px) "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ring.done .t{color:var(--red)}
+.ring .sub{position:absolute;bottom:22%;left:0;right:0;text-align:center;font-size:14px;color:var(--mute)}
+.qcard{border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.qnum{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.theme{padding:10px 14px;margin:-4px 0 14px;border-radius:8px;background:var(--card)}.theme b{font:700 20px "Barlow Condensed",sans-serif;margin-right:6px}
+.qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:0 0 18px}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.tag.E{color:var(--ok)}.tag.M{color:var(--blue)}.tag.H{color:var(--red)}
+.reveal{margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--card)}
+.reveal b{font-size:20px}
+.verdict{font-weight:600}.verdict.y{color:var(--ok)}.verdict.n{color:var(--red)}
+.dots{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.dots span{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
+.dots .cur{border-color:var(--ink)}.dots .y{background:var(--ok);border-color:var(--ok);color:#fff}.dots .n{background:var(--red);border-color:var(--red);color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:16px}
+.slot{min-height:48px;border:2px dashed var(--line);border-radius:8px;padding:10px 12px;font-weight:600}
+.slot.got{border:2px solid var(--ok);color:var(--ok)}
+.slot.miss{border-style:solid;color:var(--red);border-color:var(--red)}
+.flash{min-height:24px;font-weight:600}
+.big{font:700 clamp(36px,6vw,56px) "Barlow Condensed",sans-serif;line-height:1}
+.meter{height:14px;border-radius:7px;background:var(--card);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:var(--blue)}
+footer{border-top:1px solid var(--line);margin-top:32px}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.ring{max-width:180px;margin:0 auto}header.band{align-items:start}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ring circle{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div><a class="crumb" href="../">← All rounds</a><h1>Pub trivia practice</h1><div class="muted">Themed rounds, list rounds and tiebreakers. Difficulty tags: <span class="tag E">Easy</span> <span class="tag M">Medium</span> <span class="tag H">Hard</span></div></div>
+  <nav id="tabs"><button data-v="themed" class="on">Themed rounds</button><button data-v="list">List round</button><button data-v="tie">Tiebreakers</button></nav>
+</header>
+<main class="band" id="app"><p class="muted">Loading questions…</p></main>
+<footer class="band small muted">Questions written and fact-checked December 2026. Headcounts and other moving figures are marked with their date. Each round shows its theme up front, as at the bar. List rounds run six minutes.</footer>
+<script>
+{
+let ROUNDS=[],LISTS=[],TIES=[];
+
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|mount|mt)\b/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const close=(guess,opts)=>{const g=norm(guess);if(!g)return false;return opts.some(o=>{const t=norm(o);if(!t)return false;return g===t||(t.length>3&&(` ${g} `.includes(` ${t} `)))||(t.length>=5&&lev(g,t)<=(t.length>8?2:1))})};
+const fmt=n=>Number(n).toLocaleString("en-US");
+const save=(k,v)=>{try{localStorage.setItem("ptq-"+k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=localStorage.getItem("ptq-"+k);return v?JSON.parse(v):d}catch(e){return d}};
+let timer=null;const stop=()=>{clearInterval(timer);timer=null};
+const C=2*Math.PI*54;
+const ring=(sec,total,label)=>`<div class="ring${sec<=0?" done":""}" id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sec/total)}" style="transition:stroke-dashoffset .9s linear"/></svg><div class="t" id="clock">${mmss(sec)}</div><div class="sub">${label}</div></div>`;
+const mmss=s=>`${Math.floor(Math.max(0,s)/60)}:${String(Math.max(0,s)%60).padStart(2,"0")}`;
+function tick(state,total,onEnd){stop();const upd=()=>{const c=$("#clock"),a=$("#arc");if(c)c.textContent=mmss(state.left);if(a)a.style.strokeDashoffset=C*(1-state.left/total)};timer=setInterval(()=>{if(state.paused)return;state.left--;upd();if(state.left<=0){stop();$("#ring")?.classList.add("done");onEnd()}},1000)}
+
+/* ---------- Themed rounds ---------- */
+let R;
+function themed(){stop();const rd=ROUNDS[R.r];
+ if(R.i>=rd.qs.length)return summary();
+ const n=rd.qs.length,q=rd.qs[R.i],res=R.res[R.i];
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><label class="small muted" for="rsel">Round</label><select id="rsel" style="width:auto">${ROUNDS.map((x,k)=>`<option value="${k}"${k===R.r?" selected":""}>${esc(x.name)}</option>`).join("")}</select></div><button class="ghost" id="restart">Restart round</button></div>
+ <div class="stage">${ring(R.left,120,R.paused?"paused":"this question")}
+ <div class="qcard"><div class="theme"><b>${esc(rd.name)}</b> <span class="muted">${esc(rd.theme)}</span></div><div class="qnum"><span>Question ${R.i+1} of ${n}</span><span class="tag ${q.d}">${{E:"Easy",M:"Medium",H:"Hard"}[q.d]}</span></div>
+ <p class="qtext">${esc(q.q)}</p>
+ <form id="f" class="row"><input type="text" id="g" autocomplete="off" placeholder="Your answer" value="${esc(R.ans[R.i]||"")}" ${R.shown?"disabled":""} style="flex:1 1 220px"><button class="pri" ${R.shown?"disabled":""}>Lock in</button></form>
+ <div class="row" style="margin-top:10px"><button class="ghost" id="pause" ${R.shown?"disabled":""}>${R.paused?"Resume":"Pause"}</button><button class="ghost" id="skip" ${R.shown?"disabled":""}>Reveal now</button></div>
+ <div id="rev">${R.shown?revealHTML(q,res):""}</div>
+ <div class="dots">${rd.qs.map((_,k)=>`<span class="${k===R.i?"cur ":""}${R.res[k]===true?"y":R.res[k]===false?"n":""}">${k+1}</span>`).join("")}</div></div></div>`;
+ $("#rsel").onchange=e=>{R={r:+e.target.value,i:0,res:[],ans:[],left:120,paused:false,shown:false};save("round",R.r);themed()};
+ $("#restart").onclick=()=>{R={r:R.r,i:0,res:[],ans:[],left:120,paused:false,shown:false};themed()};
+ if(!R.shown){
+  $("#f").onsubmit=e=>{e.preventDefault();R.ans[R.i]=$("#g").value;reveal()};
+  $("#skip").onclick=()=>{R.ans[R.i]=$("#g").value;reveal()};
+  $("#pause").onclick=()=>{R.paused=!R.paused;R.ans[R.i]=$("#g").value;themed()};
+  $("#g").focus({preventScroll:true});
+  tick(R,120,()=>{R.ans[R.i]=$("#g")?.value||"";reveal(true)});
+ } else bindRev();
+}
+function revealHTML(q,res){const g=R.ans[R.i]||"",auto=close(g,[q.a,...(q.alt||[])]),last=R.i>=ROUNDS[R.r].qs.length-1;
+ return `<div class="reveal"><div class="small muted">Answer</div><b>${esc(q.a)}</b>${q.note?`<div class="small muted">${esc(q.note)}</div>`:""}
+ <div style="margin-top:8px">You said: <strong>${g?esc(g):"(nothing)"}</strong> ${g?`<span class="verdict ${auto?"y":"n"}">${auto?"looks right":"looks wrong"}</span>`:""}</div>
+ <div class="row" style="margin-top:10px"><button id="mk1" class="${res===true?"on":""}">I got it</button><button id="mk0" class="${res===false?"on":""}">I missed it</button><button class="pri" id="next">${last?"Finish round":"Next question"}</button></div></div>`}
+function reveal(timeUp){stop();const q=ROUNDS[R.r].qs[R.i];R.shown=true;if(R.res[R.i]===undefined)R.res[R.i]=close(R.ans[R.i]||"",[q.a,...(q.alt||[])]);themed();if(timeUp)$("#rev").insertAdjacentHTML("afterbegin",`<div class="flash" style="color:var(--red)">Time's up.</div>`)}
+function bindRev(){$("#mk1").onclick=()=>{R.res[R.i]=true;themed()};$("#mk0").onclick=()=>{R.res[R.i]=false;themed()};$("#next").onclick=()=>{R.i++;R.left=120;R.paused=false;R.shown=false;themed()}}
+function summary(){const rd=ROUNDS[R.r],n=rd.qs.length,sc=R.res.filter(x=>x).length,hist=load("hist",{});hist[rd.name]=Math.max(hist[rd.name]||0,sc);save("hist",hist);
+ const by=d=>{const k=rd.qs.map((q,i)=>[q,i]).filter(([q])=>q.d===d);return k.length?`${k.filter(([,i])=>R.res[i]).length}/${k.length}`:"none"};
+ app.innerHTML=`<h2>${esc(rd.name)}: ${sc} of ${n}</h2><p class="muted">Easy ${by("E")} · Medium ${by("M")} · Hard ${by("H")} · Your best on this round: ${hist[rd.name]}</p>
+ <table class="stack"><thead><tr><th>#</th><th>Answer</th><th>You said</th><th>Level</th></tr></thead><tbody>${rd.qs.map((q,i)=>`<tr><td>${i+1}</td><td><strong>${esc(q.a)}</strong></td><td class="verdict ${R.res[i]?"y":"n"}">${esc(R.ans[i]||"—")}</td><td><span class="tag ${q.d}">${{E:"Easy",M:"Medium",H:"Hard"}[q.d]}</span></td></tr>`).join("")}</tbody></table>
+ <div class="row" style="margin-top:18px">${R.r<ROUNDS.length-1?`<button class="pri" id="nr">Next round</button>`:""}<button id="again">Replay this round</button></div>`;
+ $("#again").onclick=()=>{R={r:R.r,i:0,res:[],ans:[],left:120,paused:false,shown:false};themed()};
+ if($("#nr"))$("#nr").onclick=()=>{R={r:R.r+1,i:0,res:[],ans:[],left:120,paused:false,shown:false};save("round",R.r);themed()};
+}
+
+/* ---------- List round ---------- */
+let L={k:0,found:[],left:360,paused:false,over:false,started:false};
+function list(){stop();const it=LISTS[L.k];
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><label class="small muted" for="lsel">List</label><select id="lsel" style="width:auto">${LISTS.map((x,k)=>`<option value="${k}"${k===L.k?" selected":""}>List ${k+1}</option>`).join("")}</select></div><button class="ghost" id="lre">Restart list</button></div>
+ <div class="stage">${ring(L.left,360,L.over?"done":L.started?(L.paused?"paused":"six minutes"):"press start")}
+ <div class="qcard"><div class="qnum"><span>List round</span><span>${L.found.length} found · need ${it.need}</span></div><p class="qtext">${esc(it.q)}</p>
+ ${L.started&&!L.over?`<form id="lf" class="row"><input type="text" id="lg" autocomplete="off" placeholder="Type one answer, press Enter" style="flex:1 1 220px"><button class="pri">Add</button></form><div class="flash" id="lfl"></div><div class="row"><button class="ghost" id="lp">${L.paused?"Resume":"Pause"}</button><button class="ghost" id="lgu">Stop and reveal</button></div>`:L.over?`<p class="big" style="color:${L.found.length>=it.need?"var(--ok)":"var(--red)"}">${L.found.length} / ${it.need}</p>${it.note?`<p class="muted">${esc(it.note)}</p>`:""}`:`<button class="pri" id="lst">Start the clock</button>`}
+ <div class="slots">${it.items.map((x,i)=>`<div class="slot ${L.found.includes(i)?"got":L.over?"miss":""}">${L.found.includes(i)||L.over?esc(x[0]):"&nbsp;"}</div>`).join("")}</div></div></div>`;
+ $("#lsel").onchange=e=>{L={k:+e.target.value,found:[],left:360,paused:false,over:false,started:false};list()};
+ $("#lre").onclick=()=>{L={k:L.k,found:[],left:360,paused:false,over:false,started:false};list()};
+ if($("#lst"))$("#lst").onclick=()=>{L.started=true;list()};
+ if(L.started&&!L.over){
+  $("#lg").focus({preventScroll:true});
+  $("#lf").onsubmit=e=>{e.preventDefault();const v=$("#lg").value;if(!v.trim())return;const hit=it.items.findIndex(x=>close(v,x));const fl=$("#lfl");
+   if(hit<0){fl.style.color="var(--red)";fl.textContent=`Not on the list: ${v}`}else if(L.found.includes(hit)){fl.style.color="var(--mute)";fl.textContent=`Already have ${it.items[hit][0]}`}else{L.found.push(hit);list();const f2=$("#lfl");if(f2){f2.style.color="var(--ok)";f2.textContent=`Yes: ${it.items[hit][0]}`}return}
+   $("#lg").value=""};
+  $("#lp").onclick=()=>{L.paused=!L.paused;list()};
+  $("#lgu").onclick=()=>{L.over=true;list()};
+  tick(L,360,()=>{L.over=true;list()});
+ }
+}
+
+/* ---------- Tiebreakers ---------- */
+let T={k:0,res:load("ties",{})};
+const parseNum=s=>{let t=String(s).toLowerCase().replace(/[$,\s]/g,"");const m=t.match(/^(-?\d*\.?\d+)(k|thousand|m|mn|mil|million|b|bn|billion)?/);if(!m)return NaN;const mul={k:1e3,thousand:1e3,m:1e6,mn:1e6,mil:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9}[m[2]]||1;return parseFloat(m[1])*mul};
+const grade=p=>p<=5?["Bullseye","var(--ok)"]:p<=15?["Very close","var(--ok)"]:p<=35?["In the ballpark","var(--blue)"]:p<=75?["Wide","var(--red)"]:["Way off","var(--red)"];
+function tie(){stop();const t=TIES[T.k],r=T.res[T.k];
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><span class="muted">Tiebreaker ${T.k+1} of ${TIES.length}. Closest wins, so you're scored on how far off you are.</span><div class="row"><button class="ghost" id="tp" ${T.k?"":"disabled"}>Previous</button><button class="ghost" id="tn" ${T.k<TIES.length-1?"":"disabled"}>Next</button></div></div>
+ <div class="qcard" style="margin-top:20px"><p class="qtext">${esc(t.q)}</p>
+ <form id="tf" class="row"><input type="text" id="tg" inputmode="decimal" autocomplete="off" placeholder="e.g. 250m, 1.2 million, 1400" style="flex:1 1 220px" ${r?"disabled":""}><button class="pri" ${r?"disabled":""}>Submit estimate</button></form><div class="flash" id="tfl"></div>
+ ${r?(()=>{const p=Math.abs(r.g-t.a)/t.a*100,[lab,col]=grade(p);return `<div class="reveal"><div class="small muted">Answer</div><div class="big">${t.u==="$"?"$":""}${fmt(t.a)}${t.u!=="$"?t.u:""}</div>
+ <p style="margin:8px 0 0">You said ${t.u==="$"?"$":""}${fmt(Math.round(r.g))}${t.u!=="$"?t.u:""}: <strong style="color:${col}">${lab}</strong>, ${p<1?"under 1":Math.round(p)}% ${r.g>t.a?"over":"under"}.</p>
+ <div class="meter" aria-hidden="true"><i style="width:${Math.max(2,100-Math.min(100,p))}%;background:${col}"></i></div><div class="small muted">${esc(t.src)}</div>
+ <div class="row" style="margin-top:10px"><button class="ghost" id="tr">Try again</button></div></div>`})():""}</div>
+ <h3 style="margin-top:28px;font-size:22px">Your record</h3><table class="stack"><thead><tr><th>Question</th><th>Off by</th></tr></thead><tbody>${TIES.map((x,i)=>{const rr=T.res[i];return `<tr><td>${esc(x.q)}</td><td>${rr?Math.round(Math.abs(rr.g-x.a)/x.a*100)+"%":"—"}</td></tr>`}).join("")}</tbody></table>`;
+ $("#tp").onclick=()=>{T.k--;tie()};$("#tn").onclick=()=>{T.k++;tie()};
+ $("#tf").onsubmit=e=>{e.preventDefault();const g=parseNum($("#tg").value);if(!isFinite(g)||g<=0){$("#tfl").textContent="Enter a number, like 300m or 1,450.";return}T.res[T.k]={g};save("ties",T.res);tie()};
+ if($("#tr"))$("#tr").onclick=()=>{delete T.res[T.k];save("ties",T.res);tie()};
+}
+
+const views={themed,list,tie};
+const show=v=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));views[v]()};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{R.paused=true;L.paused=true;show(b.dataset.v)});
+fetch("../data/quiz.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ ROUNDS=d.rounds;LISTS=d.lists;TIES=d.tiebreakers;
+ const r0=Math.min(load("round",0),ROUNDS.length-1);
+ R={r:Math.max(0,r0),i:0,res:[],ans:[],left:120,paused:false,shown:false};
+ const v=(location.hash||"").slice(1);show(views[v]?v:"themed");
+}).catch(()=>{app.innerHTML=`<p class="muted">Could not load the questions. Check your connection and reload.</p>`});
+}
+</script>
+</body>
+</html>
