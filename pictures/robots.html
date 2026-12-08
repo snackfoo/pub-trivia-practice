@@ -57,36 +57,37 @@ input{font:16px Figtree,sans-serif;width:100%;min-height:44px;padding:8px 12px;b
 <section class="review" id="review"><b>Review mode.</b> Click the best still for each picture (the one that clearly shows the robot). Your picks are listed below; copy them and send them to Claude.<textarea id="picks" rows="2" readonly></textarea><button class="solid" id="copyPicks" style="color:#18202a;border-color:#18202a">Copy picks</button></section>
 <section class="grid" id="grid"></section>
 <section class="foot">
-<div class="row" style="flex-wrap:wrap;gap:12px"><span class="score" id="score">0 / 10</span><span class="small">Mark each answer after revealing it. If a still doesn't show the robot, press "Another still".</span></div>
+<div class="row" style="flex-wrap:wrap;gap:12px"><span class="score" id="score">0 / 10</span><span class="small">Mark each answer after revealing it.</span></div>
 <p class="small">Stills from <a href="https://www.themoviedb.org/" style="color:inherit">TMDB</a>. This site uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </section>
 </main>
 <script>
 {
-// Textless backdrops (no language) from TMDB, best-rated first. Paths only; no API key needed to show them.
+// Textless stills from TMDB. The first in each list was checked by eye (Dec 2026); the rest are unchecked fallbacks, used only if it fails to load. Open ?review to re-pick. Paths only; no API key needed to show them.
 const Q=[
- {a:"WALL·E",f:"WALL·E (2008). Pixar's trash-compacting robot; the name stands for Waste Allocation Load Lifter: Earth-Class.",img:["/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg","/ai2FicMUxLCurVkjtYdSvVDWRmS.jpg","/fK5ssgvtI43z19FoWigdlqgpLRE.jpg","/3CvNc04vTwTir5q3LBDuvUb8Ng6.jpg","/qxSArjpoHUOIzP5ha3EHvWbPCdY.jpg","/eete5ZAaagldSXxDetN62V3WXcg.jpg"]},
- {a:"Data",f:"Lt. Commander Data, the android officer of Star Trek: The Next Generation (1987–94), played by Brent Spiner.",img:["/6aL9k5NktAIZH22AV1lpmOkDhop.jpg","/eCFXkP3KkoazNGyRxc58X3ZnmP6.jpg","/jdr7UiSO0c5wEcPV9btJDhKWEim.jpg","/5efgms5DvBeFas8pwJuqo9cK5Hi.jpg","/qmliLoo6GVheM2FihatlAXxCKyF.jpg","/nMASWgNCBlb3FW6bLYEOsm0UZL0.jpg","/x0akNRDoBSIgrVu3GHFoVeht7r2.jpg","/hyyplCgNuVoVdSBi3K4TJZzNZTO.jpg","/3R0MeKCpIBUaPKT1jjOLXWFkfw7.jpg","/wmdyE2XyOSjpfNi0GwpPSyCQcGg.jpg"]},
- {a:"Robby the Robot",f:"Forbidden Planet (1956). The same prop went on to appear in dozens of films and TV shows.",img:["/o2Vx6xE0IHizkYMFqXau2YKLfQp.jpg","/nWzq6VuzQxdXghX6iFsj7L497vI.jpg","/iAecLcAmKfVaveGvAEzXEPHTmr0.jpg","/9R4LZuY7GzjTuYLqTgRWuvi2dG2.jpg","/sYa6Dt5FyT6qZCMkUWs8RDylBHF.jpg","/jwboJ5ja3gcQ1oXP3572NlWhM6s.jpg"]},
- {a:"Baymax",f:"Big Hero 6 (2014). Hiro's inflatable personal healthcare companion.",img:["/4s2d3xdyqotiVNHTlTlJjrr3q0H.jpg","/ie6jboaxL8WYJO3TWt9JZdvnHzL.jpg","/mXGpjkYuQ5ugPX4MaWaZdeOvuRY.jpg","/rjQdm3RE2K8ddGNrJ5Oqc3iPISX.jpg","/2yL7MD4HnquDQoDt7YrEE6rgfzD.jpg","/in44YxslKjGSkPDIatgmBcWdPDX.jpg"]},
+ {a:"WALL·E",f:"WALL·E (2008). Pixar's trash-compacting robot; the name stands for Waste Allocation Load Lifter: Earth-Class.",img:["/eete5ZAaagldSXxDetN62V3WXcg.jpg","/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg","/ai2FicMUxLCurVkjtYdSvVDWRmS.jpg","/fK5ssgvtI43z19FoWigdlqgpLRE.jpg","/3CvNc04vTwTir5q3LBDuvUb8Ng6.jpg","/qxSArjpoHUOIzP5ha3EHvWbPCdY.jpg"]},
+ {a:"Data",f:"Lt. Commander Data, the android officer of Star Trek: The Next Generation (1987–94), played by Brent Spiner.",img:["/jdr7UiSO0c5wEcPV9btJDhKWEim.jpg","/6aL9k5NktAIZH22AV1lpmOkDhop.jpg","/eCFXkP3KkoazNGyRxc58X3ZnmP6.jpg","/5efgms5DvBeFas8pwJuqo9cK5Hi.jpg","/qmliLoo6GVheM2FihatlAXxCKyF.jpg","/nMASWgNCBlb3FW6bLYEOsm0UZL0.jpg","/x0akNRDoBSIgrVu3GHFoVeht7r2.jpg","/hyyplCgNuVoVdSBi3K4TJZzNZTO.jpg","/3R0MeKCpIBUaPKT1jjOLXWFkfw7.jpg","/wmdyE2XyOSjpfNi0GwpPSyCQcGg.jpg"]},
+ {a:"Robby the Robot",f:"Forbidden Planet (1956). The same prop went on to appear in dozens of films and TV shows.",img:["/9R4LZuY7GzjTuYLqTgRWuvi2dG2.jpg","/o2Vx6xE0IHizkYMFqXau2YKLfQp.jpg","/nWzq6VuzQxdXghX6iFsj7L497vI.jpg","/iAecLcAmKfVaveGvAEzXEPHTmr0.jpg","/sYa6Dt5FyT6qZCMkUWs8RDylBHF.jpg","/jwboJ5ja3gcQ1oXP3572NlWhM6s.jpg"]},
+ {a:"Baymax",f:"Big Hero 6 (2014). Hiro's inflatable personal healthcare companion.",img:["/mXGpjkYuQ5ugPX4MaWaZdeOvuRY.jpg","/4s2d3xdyqotiVNHTlTlJjrr3q0H.jpg","/ie6jboaxL8WYJO3TWt9JZdvnHzL.jpg","/rjQdm3RE2K8ddGNrJ5Oqc3iPISX.jpg","/2yL7MD4HnquDQoDt7YrEE6rgfzD.jpg","/in44YxslKjGSkPDIatgmBcWdPDX.jpg"]},
  {a:"The Terminator (T-800)",f:"Terminator 2: Judgment Day (1991). Arnold Schwarzenegger's cyborg, sent back this time to protect John Connor.",img:["/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg","/ztBeLd2UCbUATJ1cXwwHev3G3xX.jpg","/xKb6mtdfI5Qsggc44Hr9CCUDvaj.jpg","/8MksSPtPvqcSDruLdpibPmTP7LY.jpg","/vINgGecnz95iDL6fjQMARDsocgG.jpg","/umaoScaCsfl9g2dyrXrvMPp59Q7.jpg"]},
- {a:"Johnny 5",f:"Short Circuit (1986). Military robot Number 5 is struck by lightning and declares “Number 5 is alive!”",img:["/dUdEMa1TlflzssbeqtJyoNrrVKo.jpg","/9ip9HUpOVpJ1cYCrPG9DyIrApJy.jpg","/bG7yy1sOIlFTUlHJUDdmFmRXisH.jpg","/dNt0qZTGIFntUcXfGASLrRcz3Xw.jpg","/fytpsMuKVm8GynH0n3DCzIBp092.jpg","/avldFS4y1zuTZegsYltqfvCy8Eh.jpg"]},
+ {a:"Johnny 5",f:"Short Circuit (1986). Military robot Number 5 is struck by lightning and declares “Number 5 is alive!”",img:["/9ip9HUpOVpJ1cYCrPG9DyIrApJy.jpg","/dUdEMa1TlflzssbeqtJyoNrrVKo.jpg","/bG7yy1sOIlFTUlHJUDdmFmRXisH.jpg","/dNt0qZTGIFntUcXfGASLrRcz3Xw.jpg","/fytpsMuKVm8GynH0n3DCzIBp092.jpg","/avldFS4y1zuTZegsYltqfvCy8Eh.jpg"]},
  {a:"Bender",f:"Futurama (1999–). Bender Bending Rodríguez, bending unit 22, voiced by John DiMaggio.",img:["/4xKG4S1IyLIglHbCYGJDsptgQNh.jpg","/aGYVOLanNjLTvqlfdyp0mKBdFKH.jpg","/foDTy1NcfTzKnzXzgTp1FBu653F.jpg","/zPof3eV5fCtvMYqMMftFHYNhHmr.jpg","/g0W9W1xB8L6fLLZAlmXNXgLWnS6.jpg","/ubFM3JrH3p6BtCHWAlOuboC1obg.jpg"]},
- {a:"Roz",f:"The Wild Robot (2024). ROZZUM unit 7134, voiced by Lupita Nyong'o, raises an orphaned gosling.",img:["/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg","/mQZJoIhTEkNhCYAqcHrQqhENLdu.jpg","/62zw627mH74rng9zc4tFfaR54KW.jpg","/9mJ9dxCGpudxyBtlC0M9Y4pTyXN.jpg","/eK8HiCLv4zo6iZ0NbjZnmD9LZkd.jpg","/4zlOPT9CrtIX05bBIkYxNZsm5zN.jpg"]},
- {a:"The Iron Giant",f:"The Iron Giant (1999). Brad Bird's first feature; the giant is voiced by Vin Diesel.",img:["/gZ78dyRH9hXeH94ASjuvD9Vw4b5.jpg","/ni5cXCrrGzoiIEoIwOzGiIwMZlH.jpg","/wfClZdRb1x4LZ8B73Y9RSn8XAPa.jpg","/eHIvvlcBYUEuEClpwMLNiIpsJbN.jpg","/aUPk96ghei7ohFKBwFMyd2AYoIV.jpg","/sT5qrk9S5WsiPvk3yYz4hzH043p.jpg"]},
+ {a:"Roz",f:"The Wild Robot (2024). ROZZUM unit 7134, voiced by Lupita Nyong'o, raises an orphaned gosling.",img:["/mQZJoIhTEkNhCYAqcHrQqhENLdu.jpg","/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg","/62zw627mH74rng9zc4tFfaR54KW.jpg","/9mJ9dxCGpudxyBtlC0M9Y4pTyXN.jpg","/eK8HiCLv4zo6iZ0NbjZnmD9LZkd.jpg","/4zlOPT9CrtIX05bBIkYxNZsm5zN.jpg"]},
+ {a:"The Iron Giant",f:"The Iron Giant (1999). Brad Bird's first feature; the giant is voiced by Vin Diesel.",img:["/aUPk96ghei7ohFKBwFMyd2AYoIV.jpg","/gZ78dyRH9hXeH94ASjuvD9Vw4b5.jpg","/ni5cXCrrGzoiIEoIwOzGiIwMZlH.jpg","/wfClZdRb1x4LZ8B73Y9RSn8XAPa.jpg","/eHIvvlcBYUEuEClpwMLNiIpsJbN.jpg","/sT5qrk9S5WsiPvk3yYz4hzH043p.jpg"]},
  {a:"M3GAN",f:"M3GAN (2022). An AI doll built by a toy company engineer; the sequel M3GAN 2.0 came out in 2025.",img:["/qd4EKTuudkws9lW76Dn9C0tnuVA.jpg","/dlrWhn0G3AtxYUx2D9P2bmzcsvF.jpg","/yyijwSbVnq86dEISbmmx8XMUmfE.jpg","/dlxzUj7z1MqEcFiwvvrj0bvBKDY.jpg","/pTxwFdsdDWzpCRYuk1QbggdaOlL.jpg","/5kAGbi9MFAobQTVfK4kWPnIfnP0.jpg"]}
 ];
 const REVIEW=new URLSearchParams(location.search).has('review');
 const BASE='https://image.tmdb.org/t/p/w780',BIG='https://image.tmdb.org/t/p/original';
 const $=id=>document.getElementById(id);
 let st={};try{st=JSON.parse(localStorage.getItem('pr-robots')||'{}')}catch(e){}
+if(!REVIEW)st.k={};
 st.g=st.g||{};st.m=st.m||{};st.k=st.k||{};
 const save=()=>{try{localStorage.setItem('pr-robots',JSON.stringify(st))}catch(e){}};
 $('grid').innerHTML=Q.map((q,i)=>`<article class="plate" id="p${i}">
 <span class="num">${i+1}</span>
 <div class="pic" id="pic${i}"></div>
 <div class="row"><input id="g${i}" placeholder="Your guess" autocomplete="off"><button data-r="${i}">Reveal</button></div>
-${REVIEW?'':`<div><button class="swap" data-s="${i}">Another still</button></div>`}
+
 <div class="ans"><b>${q.a}</b><p>${q.f}</p><div class="mark"><button data-m="${i}" data-v="1">Got it</button><button class="no" data-m="${i}" data-v="0">Missed</button></div></div>
 </article>`).join('');
 function still(i,tries=0){const q=Q[i],k=(st.k[i]||0)%q.img.length,box=$('pic'+i);
