@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture round: robots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pub quiz sheet, brisk and playful
+   IDEA: the numbered picture sheet handed round at the bar
+   PICTURE: ten film and TV stills are the page
+   COLOUR and TYPE: cinema-dark ground, paper cards, ink, a red pencil accent; Fraunces + Figtree
+   LAYOUT: title row with timer, grid of numbered stills, answer controls below each */
+:root{color-scheme:light dark;--bg:light-dark(#2b2233,#141018);--card:light-dark(#f6f1e4,#231d2a);--ink:light-dark(#18202a,#eef3f7);--mute:light-dark(#5c6670,#a9a3b3);--red:light-dark(#c8322b,#ff7a6b);--ok:light-dark(#1d7a46,#6fdc9a);--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1400px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;color:var(--on)}
+.crumb{color:#ffd166;font-weight:600;text-decoration:none}
+h1{font:800 clamp(32px,5vw,48px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:60ch;opacity:.9}
+.timer{display:flex;align-items:center;gap:12px}
+.clock{font:600 40px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;min-width:3.2ch}
+.clock.low{color:#ffd166}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+button.solid{background:var(--on);color:#18202a;border-color:var(--on)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.plate{background:var(--card);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 0 rgba(0,0,0,.25);position:relative}
+.num{position:absolute;top:18px;left:18px;z-index:1;font:800 22px/1 Fraunces,Georgia,serif;color:#fff;background:var(--red);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.pic{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;display:grid;place-items:center;color:#aaa;font-size:14px;text-align:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic a{display:block;width:100%;height:100%}
+input{font:16px Figtree,sans-serif;width:100%;min-height:44px;padding:8px 12px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:transparent;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center}
+.row button{flex:none;color:var(--ink)}
+.swap{min-height:32px;font-size:13px;padding:0 10px;color:var(--mute)!important;border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.ans{display:none;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding-top:8px}
+.plate.open .ans{display:block}
+.ans b{font:600 19px/1.2 Fraunces,Georgia,serif}
+.ans p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.mark{display:flex;gap:8px;margin-top:8px}
+.mark button{min-height:36px;font-size:14px;padding:0 12px}
+.mark button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.mark button.no[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.foot{margin-top:28px;background:var(--card);border-radius:10px;padding:18px 20px;display:grid;gap:12px}
+.score{font:800 28px/1 Fraunces,Georgia,serif}
+.small{font-size:13px;color:var(--mute);margin:0}
+</style></head><body>
+<main class="band">
+<header>
+<div><a class="crumb" href="../">← All rounds</a><h1>Robots: name the robot</h1>
+<p class="lede">Ten stills from films and TV, mixed eras, live action and animation. Name the robot in each. Two minutes on the clock, as at the pub.</p></div>
+<div class="timer"><span class="clock" id="clock">2:00</span><button class="solid" id="go">Start</button><button id="reset">Reset</button></div>
+</header>
+<div class="tools"><button id="all">Reveal all</button><button id="clear">Clear guesses</button></div>
+<section class="grid" id="grid"></section>
+<section class="foot">
+<div class="row" style="flex-wrap:wrap;gap:12px"><span class="score" id="score">0 / 10</span><span class="small">Mark each answer after revealing it. If a still doesn't show the robot, press "Another still".</span></div>
+<p class="small">Stills from <a href="https://www.themoviedb.org/" style="color:inherit">TMDB</a>. This site uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</section>
+</main>
+<script>
+{
+// Textless backdrops (no language) from TMDB, best-rated first. Paths only; no API key needed to show them.
+const Q=[
+ {a:"WALL·E",f:"WALL·E (2008). Pixar's trash-compacting robot; the name stands for Waste Allocation Load Lifter: Earth-Class.",img:["/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg","/ai2FicMUxLCurVkjtYdSvVDWRmS.jpg","/fK5ssgvtI43z19FoWigdlqgpLRE.jpg","/3CvNc04vTwTir5q3LBDuvUb8Ng6.jpg","/qxSArjpoHUOIzP5ha3EHvWbPCdY.jpg","/eete5ZAaagldSXxDetN62V3WXcg.jpg"]},
+ {a:"Data",f:"Lt. Commander Data, the android officer of Star Trek: The Next Generation (1987–94), played by Brent Spiner.",img:["/qmliLoo6GVheM2FihatlAXxCKyF.jpg","/nMASWgNCBlb3FW6bLYEOsm0UZL0.jpg","/x0akNRDoBSIgrVu3GHFoVeht7r2.jpg","/hyyplCgNuVoVdSBi3K4TJZzNZTO.jpg","/3R0MeKCpIBUaPKT1jjOLXWFkfw7.jpg","/wmdyE2XyOSjpfNi0GwpPSyCQcGg.jpg"]},
+ {a:"Robby the Robot",f:"Forbidden Planet (1956). The same prop went on to appear in dozens of films and TV shows.",img:["/o2Vx6xE0IHizkYMFqXau2YKLfQp.jpg","/nWzq6VuzQxdXghX6iFsj7L497vI.jpg","/iAecLcAmKfVaveGvAEzXEPHTmr0.jpg","/9R4LZuY7GzjTuYLqTgRWuvi2dG2.jpg","/sYa6Dt5FyT6qZCMkUWs8RDylBHF.jpg","/jwboJ5ja3gcQ1oXP3572NlWhM6s.jpg"]},
+ {a:"Baymax",f:"Big Hero 6 (2014). Hiro's inflatable personal healthcare companion.",img:["/4s2d3xdyqotiVNHTlTlJjrr3q0H.jpg","/ie6jboaxL8WYJO3TWt9JZdvnHzL.jpg","/mXGpjkYuQ5ugPX4MaWaZdeOvuRY.jpg","/rjQdm3RE2K8ddGNrJ5Oqc3iPISX.jpg","/2yL7MD4HnquDQoDt7YrEE6rgfzD.jpg","/in44YxslKjGSkPDIatgmBcWdPDX.jpg"]},
+ {a:"The Terminator (T-800)",f:"Terminator 2: Judgment Day (1991). Arnold Schwarzenegger's cyborg, sent back this time to protect John Connor.",img:["/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg","/ztBeLd2UCbUATJ1cXwwHev3G3xX.jpg","/xKb6mtdfI5Qsggc44Hr9CCUDvaj.jpg","/8MksSPtPvqcSDruLdpibPmTP7LY.jpg","/vINgGecnz95iDL6fjQMARDsocgG.jpg","/umaoScaCsfl9g2dyrXrvMPp59Q7.jpg"]},
+ {a:"Johnny 5",f:"Short Circuit (1986). Military robot Number 5 is struck by lightning and declares “Number 5 is alive!”",img:["/dUdEMa1TlflzssbeqtJyoNrrVKo.jpg","/9ip9HUpOVpJ1cYCrPG9DyIrApJy.jpg","/bG7yy1sOIlFTUlHJUDdmFmRXisH.jpg","/dNt0qZTGIFntUcXfGASLrRcz3Xw.jpg","/fytpsMuKVm8GynH0n3DCzIBp092.jpg","/avldFS4y1zuTZegsYltqfvCy8Eh.jpg"]},
+ {a:"Bender",f:"Futurama (1999–). Bender Bending Rodríguez, bending unit 22, voiced by John DiMaggio.",img:["/4xKG4S1IyLIglHbCYGJDsptgQNh.jpg","/aGYVOLanNjLTvqlfdyp0mKBdFKH.jpg","/foDTy1NcfTzKnzXzgTp1FBu653F.jpg","/zPof3eV5fCtvMYqMMftFHYNhHmr.jpg","/g0W9W1xB8L6fLLZAlmXNXgLWnS6.jpg","/ubFM3JrH3p6BtCHWAlOuboC1obg.jpg"]},
+ {a:"Roz",f:"The Wild Robot (2024). ROZZUM unit 7134, voiced by Lupita Nyong'o, raises an orphaned gosling.",img:["/1pmXyN3sKeYoUhu5VBZiDU4BX21.jpg","/mQZJoIhTEkNhCYAqcHrQqhENLdu.jpg","/62zw627mH74rng9zc4tFfaR54KW.jpg","/9mJ9dxCGpudxyBtlC0M9Y4pTyXN.jpg","/eK8HiCLv4zo6iZ0NbjZnmD9LZkd.jpg","/4zlOPT9CrtIX05bBIkYxNZsm5zN.jpg"]},
+ {a:"The Iron Giant",f:"The Iron Giant (1999). Brad Bird's first feature; the giant is voiced by Vin Diesel.",img:["/gZ78dyRH9hXeH94ASjuvD9Vw4b5.jpg","/ni5cXCrrGzoiIEoIwOzGiIwMZlH.jpg","/wfClZdRb1x4LZ8B73Y9RSn8XAPa.jpg","/eHIvvlcBYUEuEClpwMLNiIpsJbN.jpg","/aUPk96ghei7ohFKBwFMyd2AYoIV.jpg","/sT5qrk9S5WsiPvk3yYz4hzH043p.jpg"]},
+ {a:"M3GAN",f:"M3GAN (2022). An AI doll built by a toy company engineer; the sequel M3GAN 2.0 came out in 2025.",img:["/qd4EKTuudkws9lW76Dn9C0tnuVA.jpg","/dlrWhn0G3AtxYUx2D9P2bmzcsvF.jpg","/yyijwSbVnq86dEISbmmx8XMUmfE.jpg","/dlxzUj7z1MqEcFiwvvrj0bvBKDY.jpg","/pTxwFdsdDWzpCRYuk1QbggdaOlL.jpg","/5kAGbi9MFAobQTVfK4kWPnIfnP0.jpg"]}
+];
+const BASE='https://image.tmdb.org/t/p/w780',BIG='https://image.tmdb.org/t/p/original';
+const $=id=>document.getElementById(id);
+let st={};try{st=JSON.parse(localStorage.getItem('pr-robots')||'{}')}catch(e){}
+st.g=st.g||{};st.m=st.m||{};st.k=st.k||{};
+const save=()=>{try{localStorage.setItem('pr-robots',JSON.stringify(st))}catch(e){}};
+$('grid').innerHTML=Q.map((q,i)=>`<article class="plate" id="p${i}">
+<span class="num">${i+1}</span>
+<div class="pic" id="pic${i}"></div>
+<div class="row"><input id="g${i}" placeholder="Your guess" autocomplete="off"><button data-r="${i}">Reveal</button></div>
+<div><button class="swap" data-s="${i}">Another still</button></div>
+<div class="ans"><b>${q.a}</b><p>${q.f}</p><div class="mark"><button data-m="${i}" data-v="1">Got it</button><button class="no" data-m="${i}" data-v="0">Missed</button></div></div>
+</article>`).join('');
+function still(i,tries=0){const q=Q[i],k=(st.k[i]||0)%q.img.length,box=$('pic'+i);
+ if(tries>=q.img.length){box.textContent='Image unavailable. Check your connection.';return}
+ const p=q.img[k];box.innerHTML=`<a href="${BIG+p}" target="_blank" rel="noopener" title="Open full size"><img src="${BASE+p}" alt="Still number ${i+1}" loading="lazy"></a>`;
+ box.querySelector('img').onerror=()=>{st.k[i]=k+1;still(i,tries+1)};}
+Q.forEach((q,i)=>still(i));
+const paint=()=>{let n=0;Q.forEach((q,i)=>{const v=st.m[i];document.querySelectorAll(`[data-m="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(String(v)===b.dataset.v)));if(v===1)n++;});$('score').textContent=n+' / '+Q.length};
+Q.forEach((q,i)=>{const g=$('g'+i);g.value=st.g[i]||'';g.oninput=()=>{st.g[i]=g.value;save()}});
+const open=i=>$('p'+i).classList.add('open');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r){open(+b.dataset.r)}
+ if(b.dataset.s){const i=+b.dataset.s;st.k[i]=(st.k[i]||0)+1;save();still(i)}
+ if(b.dataset.m){const i=+b.dataset.m,v=+b.dataset.v;st.m[i]=st.m[i]===v?undefined:v;save();paint()}};
+$('all').onclick=()=>Q.forEach((q,i)=>open(i));
+$('clear').onclick=()=>{st={g:{},m:{},k:st.k};save();Q.forEach((q,i)=>{$('g'+i).value='';$('p'+i).classList.remove('open')});paint()};
+let left=120,tick=null;
+const show=()=>{$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('clock').classList.toggle('low',left<=15)};
+$('go').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('go').textContent='Resume';return}
+ if(left<=0)left=120;$('go').textContent='Pause';tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;$('go').textContent='Start';$('clock').textContent='Time!'}},1000)};
+$('reset').onclick=()=>{clearInterval(tick);tick=null;left=120;$('go').textContent='Start';show()};
+paint();
+}
+</script>
+</body></html>

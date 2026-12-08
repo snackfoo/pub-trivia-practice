@@ -19,7 +19,7 @@ Practice rounds for NYC Trivia League nights, served with GitHub Pages.
   `{"id", "title", "theme", "ask": "artist"|"song", "tracks": [{"artist", "song", "year", "hint", "search"?}]}`.
   `search` overrides the iTunes/Deezer query when the plain "artist song" search picks the wrong recording.
   The audio page can also generate a round with Claude and keep it in your browser; send the "Copy this round" text to add it here.
-- **Pictures:** add a new page under `pictures/` and link it from `index.html`. Images must be embedded or committed to the repo.
+- **Pictures:** add a new page under `pictures/` (copy `robots.html`) and link it from `index.html`. Film and TV stills are hotlinked from `image.tmdb.org` by file path; look the paths up with the TMDB API while building, using a key that is never committed. Prefer textless backdrops (`include_image_language=null`) and list several per picture so the page can fall back.
 
 ## Local preview
 
