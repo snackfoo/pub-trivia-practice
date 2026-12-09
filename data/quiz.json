@@ -15,6 +15,50 @@
    ]
   },
   {
+   "name": "Real night: Jingle BELLs (Dec 8, 2026)",
+   "theme": "Each correct answer features “BELL.” Round 2 at BarDough.",
+   "qs": [
+    {"q": "What replica item, installed in Citizens Bank Park in 2004, swings and lights up after Phillies home runs and wins?", "a": "Liberty Bell", "d": "E"},
+    {"q": "Which actress played Eleanor Shellstrop, a resident of Neighborhood 12358W on “The Good Place”?", "a": "Kristen Bell", "alt": ["bell"], "d": "E"},
+    {"q": "What word that comes from a term for a castrated male sheep that is the leader of a flock, is used to mean something that is an indicator of a larger trend?", "a": "Bellwether", "alt": ["bell wether"], "d": "M"},
+    {"q": "Fill in the blank: In the poem “The Village Blacksmith” by Henry Wadsworth Longfellow, the children “love to see the flaming forge, and hear the _______ roar”.", "a": "Bellows", "d": "M"},
+    {"q": "Which song by the band AC/DC is the first track off of their seventh studio album “Back in Black”?", "a": "Hells Bells", "alt": ["hell's bells"], "d": "M"},
+    {"q": "What television show that premiered in 1989 was a reworking of the Disney Channel series “Good Morning, Miss Bliss”?", "a": "Saved by the Bell", "d": "E"},
+    {"q": "Named for its soft pink color like the hues found in a particular Italian Renaissance painter's works, what cocktail first created in Venice, Italy consists of Prosecco and peach purée?", "a": "Bellini", "d": "E", "note": "Named for Giovanni Bellini; created at Harry's Bar."},
+    {"q": "Known for exploring the intersections of race, gender and capitalism, American philosopher Gloria Jean Watkins went by what all lowercase pen name?", "a": "bell hooks", "alt": ["hooks"], "d": "M"}
+   ]
+  },
+  {
+   "name": "Real night: Double Duty (Dec 8, 2026)",
+   "theme": "Picture round at the bar: SNL music guests that also hosted. Ten photos, name the musical guest who hosted. The venue's photos aren't reproduced; each clue describes the photo and episode.",
+   "qs": [
+    {"q": "Picture 1, Nov 12, 1977: who hosted, then played “What'd I Say” at the piano?", "a": "Ray Charles", "d": "M", "note": "67% of teams got this one."},
+    {"q": "Picture 2, Feb 21, 1987: what braided country outlaw hosted, visited the Church Lady, and sang the musical numbers himself?", "a": "Willie Nelson", "d": "M", "note": "47% of teams."},
+    {"q": "Picture 3, April 1989: promoting “Steel Magnolias,” who hosted and sang “White Limozeen”?", "a": "Dolly Parton", "d": "E", "note": "73% of teams."},
+    {"q": "Picture 4, Dec 7, 1991: who hosted and performed “Addams Groove,” introduced by Wednesday and Pugsley Addams?", "a": "MC Hammer", "alt": ["hammer", "m.c. hammer"], "d": "H", "note": "Only 13% of teams got this one."},
+    {"q": "Picture 5 (with Justin Timberlake behind her), 2000 and 2002: what pop star pulled double duty twice, the second time promoting “Crossroads”?", "a": "Britney Spears", "d": "E", "note": "73% of teams."},
+    {"q": "Picture 6, 2004: what rapper and “Living Single” star hosted and performed, in an episode with the sketch “Zinger vs. Snap”?", "a": "Queen Latifah", "d": "E", "note": "73% of teams."},
+    {"q": "Picture 7, May 5, 2018: who hosted under his own name and performed “This Is America” under his stage name?", "a": "Donald Glover", "alt": ["childish gambino", "glover"], "d": "E", "note": "73% of teams."},
+    {"q": "Picture 8, Oct 2019 Halloween episode: what Chicago rapper, in a red sweatshirt, hosted and performed for his second hosting stint?", "a": "Chance the Rapper", "alt": ["chance"], "d": "E", "note": "73% of teams."},
+    {"q": "Picture 9, Oct 21, 2023: what Puerto Rican superstar hosted, performed “MONACO,” and did a sketch in drag with Pedro Pascal?", "a": "Bad Bunny", "d": "E", "note": "73% of teams."},
+    {"q": "Picture 10, Jan 25, 2025: who hosted for the third time and was musical guest for the first, singing Bob Dylan songs from “A Complete Unknown”?", "a": "Timothée Chalamet", "alt": ["timothee chalamet", "chalamet"], "d": "E", "note": "67% of teams."}
+   ]
+  },
+  {
+   "name": "Real night: The Pacific Northwest (Dec 8, 2026)",
+   "theme": "Every question is about the Pacific Northwest. Two were multiple choice at the bar.",
+   "qs": [
+    {"q": "Having moved to the Pacific Northwest with his grieving father, eight-year-old Jonah calls into a radio talk show to ask for help for his widowed father Sam Baldwin, who is given what moniker, the title of a 1993 romantic comedy directed by Nora Ephron?", "a": "Sleepless in Seattle", "d": "E"},
+    {"q": "The sketch comedy series “Portlandia,” which ran from 2011 to 2018, starred Fred Armisen and what actress and musician who was born in Seattle and formed the rock band Sleater-Kinney in Washington with Corin Tucker?", "a": "Carrie Brownstein", "alt": ["brownstein"], "d": "M"},
+    {"q": "Bumbershoot, an annual music and arts festival held in Seattle on Labor Day weekend, gets its name from an old slang word for what type of common object that one would likely find useful in the Pacific Northwest?", "a": "Umbrella", "d": "E"},
+    {"q": "Alternate jerseys for the Portland Trail Blazers feature what two-word phrase that has become embraced as a nickname for Portland since it was first used in the 1970s by play-by-play announcer Bill Schonely?", "a": "Rip City", "choices": ["Drip City", "Rip City", "Grip City", "Strip City"], "d": "E", "note": "Multiple choice at the bar."},
+    {"q": "What is the name of the Washington State University student who meets with Seattle billionaire Christian Grey and enters a romantic relationship with him over the course of the “Fifty Shades” trilogy by author E.L. James?", "a": "Anastasia Steele", "alt": ["ana steele", "anastasia"], "d": "M"},
+    {"q": "An encampment at Fort Clatsop located near the mouth of the Columbia River on the Pacific Ocean is part of a National Historical Park named for what two figures from American history?", "a": "Lewis and Clark", "alt": ["lewis & clark", "lewis clark"], "d": "E"},
+    {"q": "The University of Idaho is located in a town that shares a name with what world capital, though it is pronounced slightly differently?", "a": "Moscow", "choices": ["Warsaw", "Budapest", "Moscow", "Prague"], "d": "E", "note": "Moscow, Idaho is said “MOSS-coe.” Multiple choice at the bar."},
+    {"q": "Crater Lake in Oregon was formed after the collapse of the volcano Mount Mazama, which resulted in what type of land formation with a seven-letter name where a magma chamber in a volcanic eruption empties and creates a giant sinkhole?", "a": "Caldera", "d": "M"}
+   ]
+  },
+  {
    "name": "Hidden HAM",
    "theme": "Every answer contains “HAM”.",
    "qs": [

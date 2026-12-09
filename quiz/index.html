@@ -99,6 +99,7 @@ function themed(){stop();const rd=ROUNDS[R.r];
  <div class="stage">${ring(R.left,120,R.paused?"paused":"this question")}
  <div class="qcard"><div class="theme"><b>${esc(rd.name)}</b> <span class="muted">${esc(rd.theme)}</span></div><div class="qnum"><span>Question ${R.i+1} of ${n}</span><span class="tag ${q.d}">${{E:"Easy",M:"Medium",H:"Hard"}[q.d]}</span></div>
  <p class="qtext">${esc(q.q)}</p>
+ ${q.choices&&!R.shown?`<div class="row" style="margin-bottom:10px">${q.choices.map(c=>`<button type="button" class="choice">${esc(c)}</button>`).join("")}</div>`:""}
  <form id="f" class="row"><input type="text" id="g" autocomplete="off" placeholder="Your answer" value="${esc(R.ans[R.i]||"")}" ${R.shown?"disabled":""} style="flex:1 1 220px"><button class="pri" ${R.shown?"disabled":""}>Lock in</button></form>
  <div class="row" style="margin-top:10px"><button class="ghost" id="pause" ${R.shown?"disabled":""}>${R.paused?"Resume":"Pause"}</button><button class="ghost" id="skip" ${R.shown?"disabled":""}>Reveal now</button></div>
  <div id="rev">${R.shown?revealHTML(q,res):""}</div>
@@ -109,6 +110,7 @@ function themed(){stop();const rd=ROUNDS[R.r];
   $("#f").onsubmit=e=>{e.preventDefault();R.ans[R.i]=$("#g").value;reveal()};
   $("#skip").onclick=()=>{R.ans[R.i]=$("#g").value;reveal()};
   $("#pause").onclick=()=>{R.paused=!R.paused;R.ans[R.i]=$("#g").value;themed()};
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{R.ans[R.i]=b.textContent;reveal()});
   $("#g").focus({preventScroll:true});
   tick(R,120,()=>{R.ans[R.i]=$("#g")?.value||"";reveal(true)});
  } else bindRev();
