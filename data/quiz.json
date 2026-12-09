@@ -1,6 +1,20 @@
 {
  "rounds": [
   {
+   "name": "Real night: 69 (Dec 8, 2026)",
+   "theme": "Season 69 opener: every question is about the number 69. Asked at BarDough, host Sophia R.",
+   "qs": [
+    {"q": "The 69th annual Grammy Awards are coming up in February 2027. RAYE has the most nominations this year with 11, including 3 nominations for what song in which she wonders “what is taking him so long to find me?”", "a": "Where Is My Husband!", "alt": ["where is my husband"], "d": "M"},
+    {"q": "The Apple TV series “Brothers” is based around a story that the central actors were told indicating that Woody Harrelson could potentially be biologically related to what actor who was born in 1969?", "a": "Matthew McConaughey", "alt": ["mcconaughey"], "d": "E"},
+    {"q": "The Florida-based hip hop duo 69 Boyz are best known for their 1994 song named for what chewy chocolate candy?", "a": "Tootsie Roll", "alt": ["tootsee roll", "tootsie"], "d": "E", "note": "The song is spelled “Tootsee Roll”."},
+    {"q": "Returning to his hometown of Dallas, what NBA forward signed with the Mavericks in 2000 for his final season in the league, where he requested to wear jersey #69, but was forced to settle for jersey #70?", "a": "Dennis Rodman", "alt": ["rodman"], "d": "M"},
+    {"q": "Introduced in 1969 by Ferrero under the brand name “Refreshing Mints”, what 1½ calorie breath mints were renamed in 1970 for the sound made by the packaging?", "a": "Tic Tac", "alt": ["tic tacs", "tictac"], "d": "E"},
+    {"q": "Per the lyrics of a 1984 song, what Canadian singer-songwriter got his “first real six-string” in the “Summer of ’69”?", "a": "Bryan Adams", "alt": ["adams"], "d": "E"},
+    {"q": "When Parker Brothers obtained the rights to the “world's first official indoor ball” in 1969, they gave it what name inspired by a protective tubing used in cars to avoid minor collisions?", "a": "Nerf", "alt": ["nerf ball"], "d": "M"},
+    {"q": "Playing father and son on TV for 38 years, Dan Castellaneta and what Bart Simpson voice actor are both 69 years old?", "a": "Nancy Cartwright", "alt": ["cartwright"], "d": "E"}
+   ]
+  },
+  {
    "name": "Hidden HAM",
    "theme": "Every answer contains “HAM”.",
    "qs": [
@@ -58,6 +72,7 @@
   }
  ],
  "lists": [
+  {"name": "Real night: one-area-code states", "q": "In 2017, Idaho added a second area code to their original one established in 1947. However, there are still eleven states that only use one area code. In ANY ORDER, please list EIGHT of the eleven states that only use one area code for their phone numbers. Please note that Washington D.C. is not a state.", "need": 8, "items": [["Rhode Island"], ["Alaska"], ["Montana"], ["New Hampshire"], ["North Dakota"], ["South Dakota"], ["Vermont"], ["Wyoming"], ["Hawaii"], ["Delaware"], ["Maine"]], "note": "Asked Dec 8, 2026 at BarDough. Share of the 13 teams that got each: Rhode Island 77%; Alaska, Montana, New Hampshire, North Dakota, South Dakota, Vermont, Wyoming 62% each; Hawaii 54%; Delaware 38%; Maine 31%. 23% of teams got all 8."},
   { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },
   { "q": "Chile and Ecuador are the only South American countries that don't share a border with Brazil. Name any eight of the ten countries and territories that do.", "need": 8, "items": [ [ "Argentina" ], [ "Bolivia" ], [ "Colombia" ], [ "French Guiana", "guiana", "france" ], [ "Guyana" ], [ "Paraguay" ], [ "Peru" ], [ "Suriname", "surinam" ], [ "Uruguay" ], [ "Venezuela" ] ] },
   { "q": "Name 8 of the 10 Canadian provinces.", "need": 8, "items": [ [ "Ontario" ], [ "Quebec" ], [ "British Columbia", "bc" ], [ "Alberta" ], [ "Manitoba" ], [ "Saskatchewan" ], [ "Nova Scotia" ], [ "New Brunswick" ], [ "Prince Edward Island", "pei" ], [ "Newfoundland and Labrador", "newfoundland", "labrador" ] ], "note": "Yukon, Northwest Territories and Nunavut are territories, not provinces." },
