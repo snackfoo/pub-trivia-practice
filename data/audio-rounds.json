@@ -2,7 +2,7 @@
  {
   "id": "real-2026-12-08",
   "title": "Real night: Rhyme Down the Line (Dec 8, 2026)",
-  "theme": "Each artist or band name rhymes (in part) with the others: Benatar, Scatman, Fat Joe... If you hear a band, name the band; a solo artist, name the artist.",
+  "theme": "Each artist or band name rhymes (in part) with the others. If you hear a band, name the band; a solo artist, name the artist.",
   "ask": "artist",
   "tracks": [
    {"artist": "Pat Benatar", "song": "We Belong", "year": 1984, "hint": ""},
