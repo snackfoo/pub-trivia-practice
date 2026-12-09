@@ -99,6 +99,7 @@ function themed(){stop();const rd=ROUNDS[R.r];
  <div class="stage">${ring(R.left,120,R.paused?"paused":"this question")}
  <div class="qcard"><div class="theme"><b>${esc(rd.name)}</b> <span class="muted">${esc(rd.theme)}</span></div><div class="qnum"><span>Question ${R.i+1} of ${n}</span><span class="tag ${q.d}">${{E:"Easy",M:"Medium",H:"Hard"}[q.d]}</span></div>
  <p class="qtext">${esc(q.q)}</p>
+ ${q.choices&&!R.shown?`<div class="row" style="margin-bottom:10px">${q.choices.map(c=>`<button type="button" class="choice">${esc(c)}</button>`).join("")}</div>`:""}
  <form id="f" class="row"><input type="text" id="g" autocomplete="off" placeholder="Your answer" value="${esc(R.ans[R.i]||"")}" ${R.shown?"disabled":""} style="flex:1 1 220px"><button class="pri" ${R.shown?"disabled":""}>Lock in</button></form>
  <div class="row" style="margin-top:10px"><button class="ghost" id="pause" ${R.shown?"disabled":""}>${R.paused?"Resume":"Pause"}</button><button class="ghost" id="skip" ${R.shown?"disabled":""}>Reveal now</button></div>
  <div id="rev">${R.shown?revealHTML(q,res):""}</div>
@@ -109,6 +110,7 @@ function themed(){stop();const rd=ROUNDS[R.r];
   $("#f").onsubmit=e=>{e.preventDefault();R.ans[R.i]=$("#g").value;reveal()};
   $("#skip").onclick=()=>{R.ans[R.i]=$("#g").value;reveal()};
   $("#pause").onclick=()=>{R.paused=!R.paused;R.ans[R.i]=$("#g").value;themed()};
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{R.ans[R.i]=b.textContent;reveal()});
   $("#g").focus({preventScroll:true});
   tick(R,120,()=>{R.ans[R.i]=$("#g")?.value||"";reveal(true)});
  } else bindRev();
@@ -131,7 +133,7 @@ function summary(){const rd=ROUNDS[R.r],n=rd.qs.length,sc=R.res.filter(x=>x).len
 /* ---------- List round ---------- */
 let L={k:0,found:[],left:360,paused:false,over:false,started:false};
 function list(){stop();const it=LISTS[L.k];
- app.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><label class="small muted" for="lsel">List</label><select id="lsel" style="width:auto">${LISTS.map((x,k)=>`<option value="${k}"${k===L.k?" selected":""}>List ${k+1}</option>`).join("")}</select></div><button class="ghost" id="lre">Restart list</button></div>
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><label class="small muted" for="lsel">List</label><select id="lsel" style="width:auto">${LISTS.map((x,k)=>`<option value="${k}"${k===L.k?" selected":""}>${esc(x.name||"List "+(k+1))}</option>`).join("")}</select></div><button class="ghost" id="lre">Restart list</button></div>
  <div class="stage">${ring(L.left,360,L.over?"done":L.started?(L.paused?"paused":"six minutes"):"press start")}
  <div class="qcard"><div class="qnum"><span>List round</span><span>${L.found.length} found · need ${it.need}</span></div><p class="qtext">${esc(it.q)}</p>
  ${L.started&&!L.over?`<form id="lf" class="row"><input type="text" id="lg" autocomplete="off" placeholder="Type one answer, press Enter" style="flex:1 1 220px"><button class="pri">Add</button></form><div class="flash" id="lfl"></div><div class="row"><button class="ghost" id="lp">${L.paused?"Resume":"Pause"}</button><button class="ghost" id="lgu">Stop and reveal</button></div>`:L.over?`<p class="big" style="color:${L.found.length>=it.need?"var(--ok)":"var(--red)"}">${L.found.length} / ${it.need}</p>${it.note?`<p class="muted">${esc(it.note)}</p>`:""}`:`<button class="pri" id="lst">Start the clock</button>`}

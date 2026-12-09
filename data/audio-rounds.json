@@ -1,5 +1,21 @@
 [
  {
+  "id": "real-2026-12-08",
+  "title": "Real night: Rhyme Down the Line (Dec 8, 2026)",
+  "theme": "Each artist or band name rhymes (in part) with the others. If you hear a band, name the band; a solo artist, name the artist.",
+  "ask": "artist",
+  "tracks": [
+   {"artist": "Pat Benatar", "song": "We Belong", "year": 1984, "hint": ""},
+   {"artist": "Scatman John", "song": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)", "year": 1994, "hint": "", "search": "Scatman John Scatman"},
+   {"artist": "Fat Joe", "song": "What's Luv?", "year": 2002, "hint": "Featuring Ashanti", "search": "Fat Joe What's Luv Ashanti"},
+   {"artist": "KATSEYE", "song": "Gabriela", "year": 2025, "hint": "Global girl group from a Netflix docuseries (the bar's song wasn't caught; this one is a stand-in)", "search": "KATSEYE Gabriela"},
+   {"artist": "t.A.T.u.", "song": "All the Things She Said", "year": 2002, "hint": "Russian duo", "search": "t.A.T.u. All the Things She Said"},
+   {"artist": "Thundercat", "song": "Them Changes", "year": 2017, "hint": "Bass virtuoso (the bar's song wasn't caught; this one is a stand-in)", "search": "Thundercat Them Changes"},
+   {"artist": "Matt and Kim", "song": "Daylight", "year": 2009, "hint": "Brooklyn duo", "search": "Matt and Kim Daylight"},
+   {"artist": "Nat King Cole", "song": "Unforgettable", "year": 1951, "hint": "", "search": "Nat King Cole Unforgettable"}
+  ]
+ },
+ {
   "id": "round-3",
   "title": "Heavenly Bodies",
   "theme": "Heavenly Bodies",
