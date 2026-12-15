@@ -16,7 +16,7 @@
   },
   {
    "name": "Real night: Bagel Bites (Dec 14, 2026)",
-   "theme": "Every answer contains the name of a bagel variety, like pumpernickel, sesame or raisin. Round 2 at Draught 55. (Question 8 to come.)",
+   "theme": "Every answer contains the name of a bagel variety, like pumpernickel, sesame or raisin. Round 2 at Draught 55. Question 8 wasn't captured.",
    "qs": [
     {"q": "What 2022 film, which netted Oscars for Best Actress and Best Supporting Actor, among others, included a gigantic black-hole-like bagel as a major plot device?", "a": "Everything Everywhere All at Once", "alt": ["everything everywhere all at once", "everything everywhere"], "d": "E"},
     {"q": "Despite being legally trademarked today by Outback Steakhouse, what battered and deep-fried appetizer dish originated in 1985 in New Orleans?", "a": "Bloomin' Onion", "alt": ["blooming onion", "bloomin onion"], "d": "E"},
@@ -41,6 +41,20 @@
     {"q": "Picture 8: A cursed pirate in a bandana turns skeletal in the moonlight (2003). Name the movie.", "a": "Pirates of the Caribbean: The Curse of the Black Pearl", "alt": ["pirates of the caribbean", "curse of the black pearl"], "d": "E"},
     {"q": "Picture 9: A flaming skull on a motorcycle (Nicolas Cage, 2007). Name the movie.", "a": "Ghost Rider", "d": "E"},
     {"q": "Picture 10: Four black-and-white skeletons dance in a graveyard (Disney Silly Symphony, 1929). Name the movie.", "a": "The Skeleton Dance", "alt": ["skeleton dance"], "d": "H"}
+   ]
+  },
+  {
+   "name": "Real night: You Are What You \"EAT\" (Dec 14, 2026)",
+   "theme": "Each correct answer features “EAT.” Last round at Draught 55.",
+   "qs": [
+    {"q": "Leonardo DiCaprio and Christian Bale have reportedly signed on to star in the sequel of what 1995 crime drama directed by Michael Mann with Robert De Niro as a professional thief and Al Pacino as an LAPD officer?", "a": "Heat", "d": "E"},
+    {"q": "Years before Bart Simpson began using it as an insult, Bender in the 1985 movie “The Breakfast Club” said what three-word phrase to Vice Principal Vernon, prompting him to receive more Saturday detentions in the future?", "a": "Eat my shorts", "d": "E"},
+    {"q": "Married couple Tanya Trotter and Michael Trotter Jr. form what country music duo whose 2023 album “Lover's Game” helped earn them Grammy nominations including Best New Artist? The two also became the first Black duo to receive CMA and Academy of Country Music nominations for Duo of the Year.", "a": "The War and Treaty", "alt": ["war and treaty", "the war & treaty"], "d": "H"},
+    {"q": "What brand of cereal currently owned by General Mills has long been closely associated with professional sports, featuring an image of baseball player Lou Gehrig on its box in 1934?", "a": "Wheaties", "d": "E"},
+    {"q": "“A thing of beauty is a joy for ever” is the opening line to the 1818 poem “Endymion” by what English writer also known for his odes like “Ode to a Nightingale” and “Ode on a Grecian Urn”?", "a": "John Keats", "alt": ["keats"], "d": "E"},
+    {"q": "What eight-letter word to leave behind property completes the traditional phrase “give, devise, and ________” normally found in a last will and testament?", "a": "Bequeath", "d": "M"},
+    {"q": "The Standard Hotel above the High Line and the Whitney Museum are some notable landmarks in what neighborhood of Manhattan located between West 14th Street and Gansevoort Street along the Hudson River?", "a": "Meatpacking District", "alt": ["meatpacking", "the meatpacking district"], "d": "E"},
+    {"q": "Vermilingua, meaning “worm tongue,” is the suborder for what mammal whose species include the giant variety which can be up to six feet long and the silky variety that is native to Central and South America?", "a": "Anteater", "alt": ["anteaters"], "d": "E"}
    ]
   },
   {
@@ -168,6 +182,7 @@
   { "q": "Name 8 of the 13 original American colonies.", "need": 8, "items": [ [ "New Hampshire" ], [ "Massachusetts", "massachusetts bay" ], [ "Rhode Island" ], [ "Connecticut" ], [ "New York" ], [ "New Jersey" ], [ "Pennsylvania" ], [ "Delaware" ], [ "Maryland" ], [ "Virginia" ], [ "North Carolina" ], [ "South Carolina" ], [ "Georgia" ] ] }
  ],
  "tiebreakers": [
+  {"q": "Real night tiebreaker (Dec 14, 2026): how much did The Super Mario Bros. Movie (2023) earn at the domestic box office, in dollars?", "a": 574934330, "u": "$", "src": "Box Office Mojo: $574,934,330 domestic."},
   { "q": "Avengers: Endgame (2019): US and Canada opening-weekend gross, in dollars.", "a": 357115007, "u": "$", "src": "Box Office Mojo; still the domestic opening record." },
   { "q": "Barbie (2023): US and Canada opening-weekend gross, in dollars.", "a": 162022044, "u": "$", "src": "Box Office Mojo; the record for a film directed by a woman." },
   { "q": "How many people does Walmart employ worldwide?", "a": 2100000, "u": "", "src": "About 2.1 million, per Walmart's fiscal 2026 annual report. Company figure, rounded." },
