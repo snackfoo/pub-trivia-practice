@@ -1,6 +1,20 @@
 {
  "rounds": [
   {
+   "name": "Real night: \"TT\" Trivia Time (Dec 14, 2026)",
+   "theme": "Each answer features “TT.” Round 1 at Draught 55, host Diana R.",
+   "qs": [
+    {"q": "With a rich golden color and creamy taste, Ireland's Kerrygold brand of what dairy product is the second best selling brand in the United States?", "a": "Butter", "d": "E"},
+    {"q": "Fill in the blank: “________ Island” is the title of a 2026 animated movie about 2 best friends in the 1990s who are trapped in a mystical world, inspired by Philippine mythology.", "a": "Forgotten", "alt": ["forgotten island"], "d": "M", "note": "DreamWorks, September 2026."},
+    {"q": "What brand of restroom stool, which today has sold over 5 million units, was successfully pitched on “Shark Tank” in 2014 and released a 2015 ad featuring a unicorn?", "a": "Squatty Potty", "d": "E"},
+    {"q": "The fifth spin-off in the “Yellowstone” TV universe, what series which premiered in 2026 features Kelly Reilly and Cole Hauser reprising their roles as their characters move to South Texas to establish a new homestead?", "a": "Dutton Ranch", "alt": ["the dutton ranch"], "d": "M"},
+    {"q": "What late power forward who played the entirety of his 11-season professional career with the Milwaukee/St. Louis Hawks became the first ever NBA MVP in 1956?", "a": "Bob Pettit", "alt": ["pettit"], "d": "H"},
+    {"q": "In Victor Hugo's “Les Misérables,” what character is the daughter of Fantine and the adoptive daughter of Jean Valjean?", "a": "Cosette", "d": "E"},
+    {"q": "To what species/criminal family does the muscular slug-like character Rotta from “Star Wars: The Mandalorian and Grogu” belong?", "a": "Hutt", "alt": ["hutts", "the hutts", "hutt clan"], "d": "E", "note": "Rotta is Jabba's son."},
+    {"q": "Named for their internal shell, what species of cephalopod has 8 arms, 2 long tentacles, W-shaped pupils and is noted for its ability to quickly change colors, earning the nickname “chameleons of the sea”?", "a": "Cuttlefish", "d": "E", "note": "71% of teams got this one."}
+   ]
+  },
+  {
    "name": "Real night: 69 (Dec 8, 2026)",
    "theme": "Season 69 opener: every question is about the number 69. Asked at BarDough, host Sophia R.",
    "qs": [
@@ -116,6 +130,7 @@
   }
  ],
  "lists": [
+  {"name": "Real night: one-letter solid elements", "q": "There are 14 elements on the periodic table that have a chemical symbol that is just one letter. Of those 14, four are gases at room temperature: hydrogen (H), nitrogen (N), oxygen (O), and fluorine (F). Name EIGHT of the TEN chemical elements that are solid at room temperature and have a one-letter chemical symbol. You must give the element's name, not just its symbol.", "need": 8, "items": [["Boron"], ["Carbon"], ["Phosphorus"], ["Sulfur", "sulphur"], ["Potassium"], ["Vanadium"], ["Yttrium"], ["Iodine"], ["Tungsten", "wolfram"], ["Uranium"]], "note": "Asked Dec 14, 2026 at Draught 55. Symbols: B, C, P, S, K, V, Y, I, W, U."},
   {"name": "Real night: one-area-code states", "q": "In 2017, Idaho added a second area code to their original one established in 1947. However, there are still eleven states that only use one area code. In ANY ORDER, please list EIGHT of the eleven states that only use one area code for their phone numbers. Please note that Washington D.C. is not a state.", "need": 8, "items": [["Rhode Island"], ["Alaska"], ["Montana"], ["New Hampshire"], ["North Dakota"], ["South Dakota"], ["Vermont"], ["Wyoming"], ["Hawaii"], ["Delaware"], ["Maine"]], "note": "Asked Dec 8, 2026 at BarDough. Share of the 13 teams that got each: Rhode Island 77%; Alaska, Montana, New Hampshire, North Dakota, South Dakota, Vermont, Wyoming 62% each; Hawaii 54%; Delaware 38%; Maine 31%. 23% of teams got all 8."},
   { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },
   { "q": "Chile and Ecuador are the only South American countries that don't share a border with Brazil. Name any eight of the ten countries and territories that do.", "need": 8, "items": [ [ "Argentina" ], [ "Bolivia" ], [ "Colombia" ], [ "French Guiana", "guiana", "france" ], [ "Guyana" ], [ "Paraguay" ], [ "Peru" ], [ "Suriname", "surinam" ], [ "Uruguay" ], [ "Venezuela" ] ] },
