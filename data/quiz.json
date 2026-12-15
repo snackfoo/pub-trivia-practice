@@ -16,7 +16,7 @@
   },
   {
    "name": "Real night: Bagel Bites (Dec 14, 2026)",
-   "theme": "Every answer contains the name of a bagel variety, like pumpernickel, sesame or raisin. Round 2 at Draught 55. Question 8 wasn't captured.",
+   "theme": "Every answer contains the name of a bagel variety, like pumpernickel, sesame or raisin. Round 2 at Draught 55.",
    "qs": [
     {"q": "What 2022 film, which netted Oscars for Best Actress and Best Supporting Actor, among others, included a gigantic black-hole-like bagel as a major plot device?", "a": "Everything Everywhere All at Once", "alt": ["everything everywhere all at once", "everything everywhere"], "d": "E"},
     {"q": "Despite being legally trademarked today by Outback Steakhouse, what battered and deep-fried appetizer dish originated in 1985 in New Orleans?", "a": "Bloomin' Onion", "alt": ["blooming onion", "bloomin onion"], "d": "E"},
@@ -24,7 +24,8 @@
     {"q": "R.F. Kuang's 2018 debut fantasy novel, drawing on China's 20th-century wars and the opium trade, is called “The ______ War”?", "a": "The Poppy War", "alt": ["poppy war", "poppy"], "d": "M", "note": "Reworded from memory; the original wasn't screenshotted."},
     {"q": "In college football, what nickname is given to an annual November game between the University of Mississippi (Ole Miss) and Mississippi State? It was so named for the oval-shaped trophy awarded to the winner each year.", "a": "Egg Bowl", "alt": ["the egg bowl"], "d": "M"},
     {"q": "What scientific term is used for the flat expanse of ocean floor that spans more than half of the earth's total surface area? The term references its vast, seemingly endless nature.", "a": "Abyssal plain", "alt": ["abyssal plains"], "d": "M"},
-    {"q": "Fill in the blanks: In an early rock n' roll hit recorded by Fats Domino in 1956, he sings “I found my thrill / on ________ ____.”", "a": "Blueberry Hill", "d": "E"}
+    {"q": "Fill in the blanks: In an early rock n' roll hit recorded by Fats Domino in 1956, he sings “I found my thrill / on ________ ____.”", "a": "Blueberry Hill", "d": "E"},
+    {"q": "Shrinking since the 1980s, what Utah body of water could dry up completely by 2028, according to a 2023 estimate led by Brigham Young University scientists?", "a": "Great Salt Lake", "alt": ["the great salt lake", "salt lake"], "d": "E", "note": "Reworded from memory; the original wasn't screenshotted."}
    ]
   },
   {
