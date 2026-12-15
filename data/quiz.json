@@ -28,6 +28,22 @@
    ]
   },
   {
+   "name": "Real night: Skeletons in Movies (Dec 14, 2026)",
+   "theme": "Picture round at the bar: ten skeletons, name the movie. The venue's photos aren't reproduced; each clue describes the photo. Answers are my identification of the stills.",
+   "qs": [
+    {"q": "Picture 1: Fire-red lava and an army of Dry Bones, the skeletal Koopas that hound a plumber from Brooklyn (2023). Name the movie.", "a": "The Super Mario Bros. Movie", "alt": ["super mario bros movie", "super mario bros", "super mario"], "d": "E"},
+    {"q": "Picture 2: A pale stop-motion groom surrounded by cheerful skeletons in the Land of the Dead (Tim Burton, 2005). Name the movie.", "a": "Corpse Bride", "alt": ["tim burton's corpse bride"], "d": "E"},
+    {"q": "Picture 3: A Greek hero with a round shield battles sword-wielding skeletons on a stone wall (Ray Harryhausen stop-motion, 1963). Name the movie.", "a": "Jason and the Argonauts", "alt": ["jason & the argonauts"], "d": "M"},
+    {"q": "Picture 4: A boy in a red hoodie among painted skeletons in the Land of the Dead (Pixar, 2017). Name the movie.", "a": "Coco", "d": "E"},
+    {"q": "Picture 5: The Pumpkin King, holding a snowflake (stop-motion, 1993). Name the movie.", "a": "The Nightmare Before Christmas", "alt": ["nightmare before christmas"], "d": "E"},
+    {"q": "Picture 6: A red-skulled Hydra officer in a black uniform (Marvel, 2011). Name the movie.", "a": "Captain America: The First Avenger", "alt": ["captain america the first avenger", "captain america"], "d": "M"},
+    {"q": "Picture 7: A metal endoskeleton rising out of flames after a tanker truck explodes (1984). Name the movie.", "a": "The Terminator", "alt": ["terminator"], "d": "E"},
+    {"q": "Picture 8: A cursed pirate in a bandana turns skeletal in the moonlight (2003). Name the movie.", "a": "Pirates of the Caribbean: The Curse of the Black Pearl", "alt": ["pirates of the caribbean", "curse of the black pearl"], "d": "E"},
+    {"q": "Picture 9: A flaming skull on a motorcycle (Nicolas Cage, 2007). Name the movie.", "a": "Ghost Rider", "d": "E"},
+    {"q": "Picture 10: Four black-and-white skeletons dance in a graveyard (Disney Silly Symphony, 1929). Name the movie.", "a": "The Skeleton Dance", "alt": ["skeleton dance"], "d": "H"}
+   ]
+  },
+  {
    "name": "Real night: 69 (Dec 8, 2026)",
    "theme": "Season 69 opener: every question is about the number 69. Asked at BarDough, host Sophia R.",
    "qs": [
