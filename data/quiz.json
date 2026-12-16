@@ -1,6 +1,64 @@
 {
  "rounds": [
   {
+   "name": "Real night: \"TT\" Trivia Time (Dec 14, 2026)",
+   "theme": "Each answer features “TT.” Round 1 at Draught 55, host Diana R.",
+   "qs": [
+    {"q": "With a rich golden color and creamy taste, Ireland's Kerrygold brand of what dairy product is the second best selling brand in the United States?", "a": "Butter", "d": "E"},
+    {"q": "Fill in the blank: “________ Island” is the title of a 2026 animated movie about 2 best friends in the 1990s who are trapped in a mystical world, inspired by Philippine mythology.", "a": "Forgotten", "alt": ["forgotten island"], "d": "M", "note": "DreamWorks, September 2026."},
+    {"q": "What brand of restroom stool, which today has sold over 5 million units, was successfully pitched on “Shark Tank” in 2014 and released a 2015 ad featuring a unicorn?", "a": "Squatty Potty", "d": "E"},
+    {"q": "The fifth spin-off in the “Yellowstone” TV universe, what series which premiered in 2026 features Kelly Reilly and Cole Hauser reprising their roles as their characters move to South Texas to establish a new homestead?", "a": "Dutton Ranch", "alt": ["the dutton ranch"], "d": "M"},
+    {"q": "What late power forward who played the entirety of his 11-season professional career with the Milwaukee/St. Louis Hawks became the first ever NBA MVP in 1956?", "a": "Bob Pettit", "alt": ["pettit"], "d": "H"},
+    {"q": "In Victor Hugo's “Les Misérables,” what character is the daughter of Fantine and the adoptive daughter of Jean Valjean?", "a": "Cosette", "d": "E"},
+    {"q": "To what species/criminal family does the muscular slug-like character Rotta from “Star Wars: The Mandalorian and Grogu” belong?", "a": "Hutt", "alt": ["hutts", "the hutts", "hutt clan"], "d": "E", "note": "Rotta is Jabba's son."},
+    {"q": "Named for their internal shell, what species of cephalopod has 8 arms, 2 long tentacles, W-shaped pupils and is noted for its ability to quickly change colors, earning the nickname “chameleons of the sea”?", "a": "Cuttlefish", "d": "E", "note": "71% of teams got this one."}
+   ]
+  },
+  {
+   "name": "Real night: Bagel Bites (Dec 14, 2026)",
+   "theme": "Every answer contains the name of a bagel variety, like pumpernickel, sesame or raisin. Round 2 at Draught 55.",
+   "qs": [
+    {"q": "What 2022 film, which netted Oscars for Best Actress and Best Supporting Actor, among others, included a gigantic black-hole-like bagel as a major plot device?", "a": "Everything Everywhere All at Once", "alt": ["everything everywhere all at once", "everything everywhere"], "d": "E"},
+    {"q": "Despite being legally trademarked today by Outback Steakhouse, what battered and deep-fried appetizer dish originated in 1985 in New Orleans?", "a": "Bloomin' Onion", "alt": ["blooming onion", "bloomin onion"], "d": "E"},
+    {"q": "Minted from 1909 to 1958, US one-cent coins with two ears of grain on the reverse are known by what nickname?", "a": "Wheat penny", "alt": ["wheat pennies", "wheat cent", "wheatie"], "d": "E", "note": "Reworded from memory; the original wasn't screenshotted."},
+    {"q": "R.F. Kuang's 2018 debut fantasy novel, drawing on China's 20th-century wars and the opium trade, is called “The ______ War”?", "a": "The Poppy War", "alt": ["poppy war", "poppy"], "d": "M", "note": "Reworded from memory; the original wasn't screenshotted."},
+    {"q": "In college football, what nickname is given to an annual November game between the University of Mississippi (Ole Miss) and Mississippi State? It was so named for the oval-shaped trophy awarded to the winner each year.", "a": "Egg Bowl", "alt": ["the egg bowl"], "d": "M"},
+    {"q": "What scientific term is used for the flat expanse of ocean floor that spans more than half of the earth's total surface area? The term references its vast, seemingly endless nature.", "a": "Abyssal plain", "alt": ["abyssal plains"], "d": "M"},
+    {"q": "Fill in the blanks: In an early rock n' roll hit recorded by Fats Domino in 1956, he sings “I found my thrill / on ________ ____.”", "a": "Blueberry Hill", "d": "E"},
+    {"q": "Shrinking since the 1980s, what Utah body of water could dry up completely by 2028, according to a 2023 estimate led by Brigham Young University scientists?", "a": "Great Salt Lake", "alt": ["the great salt lake", "salt lake"], "d": "E", "note": "Reworded from memory; the original wasn't screenshotted."}
+   ]
+  },
+  {
+   "name": "Real night: Skeletons in Movies (Dec 14, 2026)",
+   "theme": "Picture round at the bar: ten skeletons, name the movie. The venue's photos aren't reproduced; each clue describes the photo. Answers are my identification of the stills.",
+   "qs": [
+    {"q": "Picture 1: Fire-red lava and an army of Dry Bones, the skeletal Koopas that hound a plumber from Brooklyn (2023). Name the movie.", "a": "The Super Mario Bros. Movie", "alt": ["super mario bros movie", "super mario bros", "super mario"], "d": "E"},
+    {"q": "Picture 2: A pale stop-motion groom surrounded by cheerful skeletons in the Land of the Dead (Tim Burton, 2005). Name the movie.", "a": "Corpse Bride", "alt": ["tim burton's corpse bride"], "d": "E"},
+    {"q": "Picture 3: A Greek hero with a round shield battles sword-wielding skeletons on a stone wall (Ray Harryhausen stop-motion, 1963). Name the movie.", "a": "Jason and the Argonauts", "alt": ["jason & the argonauts"], "d": "M"},
+    {"q": "Picture 4: A boy in a red hoodie among painted skeletons in the Land of the Dead (Pixar, 2017). Name the movie.", "a": "Coco", "d": "E"},
+    {"q": "Picture 5: The Pumpkin King, holding a snowflake (stop-motion, 1993). Name the movie.", "a": "The Nightmare Before Christmas", "alt": ["nightmare before christmas"], "d": "E"},
+    {"q": "Picture 6: A red-skulled Hydra officer in a black uniform (Marvel, 2011). Name the movie.", "a": "Captain America: The First Avenger", "alt": ["captain america the first avenger", "captain america"], "d": "M"},
+    {"q": "Picture 7: A metal endoskeleton rising out of flames after a tanker truck explodes (1984). Name the movie.", "a": "The Terminator", "alt": ["terminator"], "d": "E"},
+    {"q": "Picture 8: A cursed pirate in a bandana turns skeletal in the moonlight (2003). Name the movie.", "a": "Pirates of the Caribbean: The Curse of the Black Pearl", "alt": ["pirates of the caribbean", "curse of the black pearl"], "d": "E"},
+    {"q": "Picture 9: A flaming skull on a motorcycle (Nicolas Cage, 2007). Name the movie.", "a": "Ghost Rider", "d": "E"},
+    {"q": "Picture 10: Four black-and-white skeletons dance in a graveyard (Disney Silly Symphony, 1929). Name the movie.", "a": "The Skeleton Dance", "alt": ["skeleton dance"], "d": "H"}
+   ]
+  },
+  {
+   "name": "Real night: You Are What You \"EAT\" (Dec 14, 2026)",
+   "theme": "Each correct answer features “EAT.” Last round at Draught 55.",
+   "qs": [
+    {"q": "Leonardo DiCaprio and Christian Bale have reportedly signed on to star in the sequel of what 1995 crime drama directed by Michael Mann with Robert De Niro as a professional thief and Al Pacino as an LAPD officer?", "a": "Heat", "d": "E"},
+    {"q": "Years before Bart Simpson began using it as an insult, Bender in the 1985 movie “The Breakfast Club” said what three-word phrase to Vice Principal Vernon, prompting him to receive more Saturday detentions in the future?", "a": "Eat my shorts", "d": "E"},
+    {"q": "Married couple Tanya Trotter and Michael Trotter Jr. form what country music duo whose 2023 album “Lover's Game” helped earn them Grammy nominations including Best New Artist? The two also became the first Black duo to receive CMA and Academy of Country Music nominations for Duo of the Year.", "a": "The War and Treaty", "alt": ["war and treaty", "the war & treaty"], "d": "H"},
+    {"q": "What brand of cereal currently owned by General Mills has long been closely associated with professional sports, featuring an image of baseball player Lou Gehrig on its box in 1934?", "a": "Wheaties", "d": "E"},
+    {"q": "“A thing of beauty is a joy for ever” is the opening line to the 1818 poem “Endymion” by what English writer also known for his odes like “Ode to a Nightingale” and “Ode on a Grecian Urn”?", "a": "John Keats", "alt": ["keats"], "d": "E"},
+    {"q": "What eight-letter word to leave behind property completes the traditional phrase “give, devise, and ________” normally found in a last will and testament?", "a": "Bequeath", "d": "M"},
+    {"q": "The Standard Hotel above the High Line and the Whitney Museum are some notable landmarks in what neighborhood of Manhattan located between West 14th Street and Gansevoort Street along the Hudson River?", "a": "Meatpacking District", "alt": ["meatpacking", "the meatpacking district"], "d": "E"},
+    {"q": "Vermilingua, meaning “worm tongue,” is the suborder for what mammal whose species include the giant variety which can be up to six feet long and the silky variety that is native to Central and South America?", "a": "Anteater", "alt": ["anteaters"], "d": "E"}
+   ]
+  },
+  {
    "name": "Real night: 69 (Dec 8, 2026)",
    "theme": "Season 69 opener: every question is about the number 69. Asked at BarDough, host Sophia R.",
    "qs": [
@@ -116,6 +174,7 @@
   }
  ],
  "lists": [
+  {"name": "Real night: one-letter solid elements", "q": "There are 14 elements on the periodic table that have a chemical symbol that is just one letter. Of those 14, four are gases at room temperature: hydrogen (H), nitrogen (N), oxygen (O), and fluorine (F). Name EIGHT of the TEN chemical elements that are solid at room temperature and have a one-letter chemical symbol. You must give the element's name, not just its symbol.", "need": 8, "items": [["Boron"], ["Carbon"], ["Phosphorus"], ["Sulfur", "sulphur"], ["Potassium"], ["Vanadium"], ["Yttrium"], ["Iodine"], ["Tungsten", "wolfram"], ["Uranium"]], "note": "Asked Dec 14, 2026 at Draught 55. Symbols: B, C, P, S, K, V, Y, I, W, U."},
   {"name": "Real night: one-area-code states", "q": "In 2017, Idaho added a second area code to their original one established in 1947. However, there are still eleven states that only use one area code. In ANY ORDER, please list EIGHT of the eleven states that only use one area code for their phone numbers. Please note that Washington D.C. is not a state.", "need": 8, "items": [["Rhode Island"], ["Alaska"], ["Montana"], ["New Hampshire"], ["North Dakota"], ["South Dakota"], ["Vermont"], ["Wyoming"], ["Hawaii"], ["Delaware"], ["Maine"]], "note": "Asked Dec 8, 2026 at BarDough. Share of the 13 teams that got each: Rhode Island 77%; Alaska, Montana, New Hampshire, North Dakota, South Dakota, Vermont, Wyoming 62% each; Hawaii 54%; Delaware 38%; Maine 31%. 23% of teams got all 8."},
   { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },
   { "q": "Chile and Ecuador are the only South American countries that don't share a border with Brazil. Name any eight of the ten countries and territories that do.", "need": 8, "items": [ [ "Argentina" ], [ "Bolivia" ], [ "Colombia" ], [ "French Guiana", "guiana", "france" ], [ "Guyana" ], [ "Paraguay" ], [ "Peru" ], [ "Suriname", "surinam" ], [ "Uruguay" ], [ "Venezuela" ] ] },
@@ -124,6 +183,7 @@
   { "q": "Name 8 of the 13 original American colonies.", "need": 8, "items": [ [ "New Hampshire" ], [ "Massachusetts", "massachusetts bay" ], [ "Rhode Island" ], [ "Connecticut" ], [ "New York" ], [ "New Jersey" ], [ "Pennsylvania" ], [ "Delaware" ], [ "Maryland" ], [ "Virginia" ], [ "North Carolina" ], [ "South Carolina" ], [ "Georgia" ] ] }
  ],
  "tiebreakers": [
+  {"q": "Real night tiebreaker (Dec 14, 2026): how much did The Super Mario Bros. Movie (2023) earn at the domestic box office, in dollars?", "a": 574934330, "u": "$", "src": "Box Office Mojo: $574,934,330 domestic."},
   { "q": "Avengers: Endgame (2019): US and Canada opening-weekend gross, in dollars.", "a": 357115007, "u": "$", "src": "Box Office Mojo; still the domestic opening record." },
   { "q": "Barbie (2023): US and Canada opening-weekend gross, in dollars.", "a": 162022044, "u": "$", "src": "Box Office Mojo; the record for a film directed by a woman." },
   { "q": "How many people does Walmart employ worldwide?", "a": 2100000, "u": "", "src": "About 2.1 million, per Walmart's fiscal 2026 annual report. Company figure, rounded." },

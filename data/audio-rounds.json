@@ -1,5 +1,21 @@
 [
  {
+  "id": "real-2026-12-14",
+  "title": "Real night: BALL (Dec 14, 2026)",
+  "theme": "Music Round: BALL. Every song title has “ball” in it; name the artist.",
+  "ask": "artist",
+  "tracks": [
+   {"artist": "Olivia Rodrigo", "song": "ballad of a homeschooled girl", "year": 2023, "hint": "", "search": "Olivia Rodrigo ballad of a homeschooled girl"},
+   {"artist": "The Who", "song": "Pinball Wizard", "year": 1969, "hint": "", "search": "The Who Pinball Wizard"},
+   {"artist": "Nena", "song": "99 Red Balloons", "year": 1984, "hint": "", "search": "Nena 99 Red Balloons"},
+   {"artist": "Jerry Lee Lewis", "song": "Great Balls of Fire", "year": 1957, "hint": "Multiple choice at the bar: Little Richard, Jerry Lee Lewis, Chuck Berry or Roy Orbison?", "search": "Jerry Lee Lewis Great Balls of Fire"},
+   {"artist": "Lil' Troy", "song": "Wanna Be a Baller", "year": 1998, "hint": "Multiple choice at the bar: Yung Joc, Too $hort, Baby Bash or Lil' Troy?", "search": "Lil Troy Wanna Be a Baller"},
+   {"artist": "Sweet", "song": "The Ballroom Blitz", "year": 1973, "hint": "From 1974 (per the host); the band is also known for “Fox on the Run”", "search": "Sweet Ballroom Blitz"},
+   {"artist": "Mustard", "song": "Ballin'", "year": 2019, "hint": "From 2019: name either the LA-based producer or the featured Compton-based rapper (Roddy Ricch also counts)", "search": "Mustard Ballin Roddy Ricch"},
+   {"artist": "Miley Cyrus", "song": "Wrecking Ball", "year": 2013, "hint": "", "search": "Miley Cyrus Wrecking Ball"}
+  ]
+ },
+ {
   "id": "real-2026-12-08",
   "title": "Real night: Rhyme Down the Line (Dec 8, 2026)",
   "theme": "Each artist or band name rhymes (in part) with the others. If you hear a band, name the band; a solo artist, name the artist.",
