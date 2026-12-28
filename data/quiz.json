@@ -45,6 +45,20 @@
    ]
   },
   {
+   "name": "Real night: Missing (Dec 27, 2026)",
+   "theme": "Every question is about something or someone missing. Last round at Little Rebel; two were multiple choice at the bar.",
+   "qs": [
+    {"q": "A journey to San Antonio in order to recover a missing bicycle said to be in the basement of the Alamo is the plot of a 1985 comedy directed by Tim Burton starring what character played by Paul Reubens?", "a": "Pee-wee Herman", "alt": ["pee wee", "peewee herman", "peewee"], "d": "E", "note": "The film is “Pee-wee's Big Adventure.”"},
+    {"q": "What actress received an Emmy nomination for her role as Marissa Irvine whose son goes missing after a playdate in the 2025 Peacock miniseries “All Her Fault”?", "a": "Sarah Snook", "alt": ["snook"], "d": "M"},
+    {"q": "Among the several fossils considered to be the “missing link” of human evolution between ape and man include a fossil discovered in 1974 by Donald Johanson in Ethiopia that was given what name, referring to a Beatles song that played repeatedly at the camp site?", "a": "Lucy", "choices": ["Eleanor", "Lucy", "Michelle", "Penny"], "d": "E", "note": "From “Lucy in the Sky with Diamonds.”"},
+    {"q": "In 1966, the Jules Rimet trophy, the trophy awarded to the winner of what sporting event, was briefly stolen and held for ransom? While taking a walk, an Englishman and his dog Pickles were credited with finding the missing trophy near a parked car in London.", "a": "FIFA World Cup", "alt": ["world cup"], "d": "E"},
+    {"q": "What 2012 epistolary novel by Maria Semple centers on an agoraphobic woman who disappears before a planned trip to Antarctica with her teenage daughter? Cate Blanchett played the titular woman in a 2019 film adaptation.", "a": "Where'd You Go, Bernadette", "alt": ["whered you go bernadette", "where did you go bernadette", "bernadette"], "d": "M"},
+    {"q": "The music video for what Grammy-winning 1994 song by the band Soul Asylum featured images of real children and teenagers who were reported missing, which resulted in several resolved cases after the release of the video?", "a": "Runaway Train", "d": "M"},
+    {"q": "In a newsworthy heist in October 2025 where pieces of the French Crown Jewels were stolen and still have yet to be recovered, thieves entered the Louvre museum dressed up as what before escaping within ten minutes with the jewels?", "a": "Construction workers", "choices": ["Tourists", "Construction workers", "University students", "Custodians"], "d": "E"},
+    {"q": "Politician Jacinda Ardern and actor Rhys Darby appeared in a 2018 tourism video joking about the somewhat common omission of what country from many maps, largely due to the accepted use of the Mercator projection with Europe in the center?", "a": "New Zealand", "alt": ["nz"], "d": "E"}
+   ]
+  },
+  {
    "name": "Real night: \"TT\" Trivia Time (Dec 14, 2026)",
    "theme": "Each answer features “TT.” Round 1 at Draught 55, host Diana R.",
    "qs": [
