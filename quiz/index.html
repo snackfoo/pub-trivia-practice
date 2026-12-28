@@ -81,6 +81,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|mount|mt)\b/g," ").replace(/\s+/g," ").trim();
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
 const close=(guess,opts)=>{const g=norm(guess);if(!g)return false;return opts.some(o=>{const t=norm(o);if(!t)return false;return g===t||(t.length>3&&(` ${g} `.includes(` ${t} `)))||(t.length>=5&&lev(g,t)<=(t.length>8?2:1))})};
+const right=(q,g)=>q.items?q.items.filter(x=>close(g,x)).length>=q.need:close(g,[q.a,...(q.alt||[])]);
 const fmt=n=>Number(n).toLocaleString("en-US");
 const save=(k,v)=>{try{localStorage.setItem("ptq-"+k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{const v=localStorage.getItem("ptq-"+k);return v?JSON.parse(v):d}catch(e){return d}};
@@ -100,7 +101,7 @@ function themed(){stop();const rd=ROUNDS[R.r];
  <div class="qcard"><div class="theme"><b>${esc(rd.name)}</b> <span class="muted">${esc(rd.theme)}</span></div><div class="qnum"><span>Question ${R.i+1} of ${n}</span><span class="tag ${q.d}">${{E:"Easy",M:"Medium",H:"Hard"}[q.d]}</span></div>
  <p class="qtext">${esc(q.q)}</p>
  ${q.choices&&!R.shown?`<div class="row" style="margin-bottom:10px">${q.choices.map(c=>`<button type="button" class="choice">${esc(c)}</button>`).join("")}</div>`:""}
- <form id="f" class="row"><input type="text" id="g" autocomplete="off" placeholder="Your answer" value="${esc(R.ans[R.i]||"")}" ${R.shown?"disabled":""} style="flex:1 1 220px"><button class="pri" ${R.shown?"disabled":""}>Lock in</button></form>
+ <form id="f" class="row"><input type="text" id="g" autocomplete="off" placeholder="${q.items?`Your ${q.need} answers, separated by commas`:"Your answer"}" value="${esc(R.ans[R.i]||"")}" ${R.shown?"disabled":""} style="flex:1 1 220px"><button class="pri" ${R.shown?"disabled":""}>Lock in</button></form>
  <div class="row" style="margin-top:10px"><button class="ghost" id="pause" ${R.shown?"disabled":""}>${R.paused?"Resume":"Pause"}</button><button class="ghost" id="skip" ${R.shown?"disabled":""}>Reveal now</button></div>
  <div id="rev">${R.shown?revealHTML(q,res):""}</div>
  <div class="dots">${rd.qs.map((_,k)=>`<span class="${k===R.i?"cur ":""}${R.res[k]===true?"y":R.res[k]===false?"n":""}">${k+1}</span>`).join("")}</div></div></div>`;
@@ -115,11 +116,11 @@ function themed(){stop();const rd=ROUNDS[R.r];
   tick(R,120,()=>{R.ans[R.i]=$("#g")?.value||"";reveal(true)});
  } else bindRev();
 }
-function revealHTML(q,res){const g=R.ans[R.i]||"",auto=close(g,[q.a,...(q.alt||[])]),last=R.i>=ROUNDS[R.r].qs.length-1;
+function revealHTML(q,res){const g=R.ans[R.i]||"",auto=right(q,g),last=R.i>=ROUNDS[R.r].qs.length-1;
  return `<div class="reveal"><div class="small muted">Answer</div><b>${esc(q.a)}</b>${q.note?`<div class="small muted">${esc(q.note)}</div>`:""}
  <div style="margin-top:8px">You said: <strong>${g?esc(g):"(nothing)"}</strong> ${g?`<span class="verdict ${auto?"y":"n"}">${auto?"looks right":"looks wrong"}</span>`:""}</div>
  <div class="row" style="margin-top:10px"><button id="mk1" class="${res===true?"on":""}">I got it</button><button id="mk0" class="${res===false?"on":""}">I missed it</button><button class="pri" id="next">${last?"Finish round":"Next question"}</button></div></div>`}
-function reveal(timeUp){stop();const q=ROUNDS[R.r].qs[R.i];R.shown=true;if(R.res[R.i]===undefined)R.res[R.i]=close(R.ans[R.i]||"",[q.a,...(q.alt||[])]);themed();if(timeUp)$("#rev").insertAdjacentHTML("afterbegin",`<div class="flash" style="color:var(--red)">Time's up.</div>`)}
+function reveal(timeUp){stop();const q=ROUNDS[R.r].qs[R.i];R.shown=true;if(R.res[R.i]===undefined)R.res[R.i]=right(q,R.ans[R.i]||"");themed();if(timeUp)$("#rev").insertAdjacentHTML("afterbegin",`<div class="flash" style="color:var(--red)">Time's up.</div>`)}
 function bindRev(){$("#mk1").onclick=()=>{R.res[R.i]=true;themed()};$("#mk0").onclick=()=>{R.res[R.i]=false;themed()};$("#next").onclick=()=>{R.i++;R.left=120;R.paused=false;R.shown=false;themed()}}
 function summary(){const rd=ROUNDS[R.r],n=rd.qs.length,sc=R.res.filter(x=>x).length,hist=load("hist",{});hist[rd.name]=Math.max(hist[rd.name]||0,sc);save("hist",hist);
  const by=d=>{const k=rd.qs.map((q,i)=>[q,i]).filter(([q])=>q.d===d);return k.length?`${k.filter(([,i])=>R.res[i]).length}/${k.length}`:"none"};

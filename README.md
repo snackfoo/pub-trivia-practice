@@ -13,6 +13,7 @@ Practice rounds for NYC Trivia League nights, served with GitHub Pages.
 
 - **Quiz:** add an object to `rounds`, `lists` or `tiebreakers` in `data/quiz.json`.
   - Themed round: `{"name", "theme", "qs": [{"q", "a", "alt"?: [...], "d": "E"|"M"|"H", "note"?}]}`
+    A question that wants several answers ("name any 2 of 4") also takes `"need": 2, "items": [["Answer", "alias", ...]]`; `a` is then the text shown on reveal.
   - List: `{"q", "need": 8, "items": [["Answer", "accepted alias", ...]], "note"?}`
   - Tiebreaker: `{"q", "a": number, "u": "$" | "" | " ft", "src"}`
 - **Audio:** add an object to `data/audio-rounds.json`:

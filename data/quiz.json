@@ -1,6 +1,20 @@
 {
  "rounds": [
   {
+   "name": "Real night: Cardinal Directions (Dec 27, 2026)",
+   "theme": "Every question or answer has North, South, East or West in it. Round 1 at Little Rebel, host Ethan H.",
+   "qs": [
+    {"q": "How many U.S. states have North, South, East or West in their names?", "a": "5", "alt": ["five"], "d": "E", "note": "North Carolina, South Carolina, North Dakota, South Dakota and West Virginia."},
+    {"q": "What naturally fruit-flavored whiskey liqueur was invented in New Orleans in 1874 and today is owned by the Sazerac Company?", "a": "Southern Comfort", "alt": ["soco"], "d": "E"},
+    {"q": "The 2026 Netflix mini-series adaptation of John Steinbeck's “East of Eden” is created by what actress, whose grandfather directed the 1955 film?", "a": "Zoe Kazan", "alt": ["kazan"], "d": "H", "note": "Her grandfather was Elia Kazan."},
+    {"q": "The National Football Conference is made up of 16 teams divided into 4 divisions. For half a point each: Please name any 2 of the 4 teams currently in the NFC North.", "a": "Any two of: Chicago Bears, Detroit Lions, Green Bay Packers, Minnesota Vikings", "need": 2, "items": [["Chicago Bears", "bears", "chicago"], ["Detroit Lions", "lions", "detroit"], ["Green Bay Packers", "packers", "green bay"], ["Minnesota Vikings", "vikings", "minnesota"]], "d": "E"},
+    {"q": "George Eastman trademarked what company name in 1888, a nonsense word which he invented because he found the letter “K” to be “strong and incisive”?", "a": "Kodak", "alt": ["eastman kodak"], "d": "E", "note": "The direction is hidden in EASTman."},
+    {"q": "What actress who won an Oscar for her performance as Anita in the 1961 movie “West Side Story”, returned 60 years later in the remake as the character Valentina?", "a": "Rita Moreno", "alt": ["moreno"], "d": "E"},
+    {"q": "What New York City Subway station in the Financial District is the southern terminus for the 1 and W trains?", "a": "South Ferry", "alt": ["whitehall street", "whitehall st", "whitehall"], "d": "M", "note": "The W platforms in the same complex are signed Whitehall St."},
+    {"q": "Dominic West was nominated in 2024 for an Emmy Award for Outstanding Lead Actor in a Drama Series for portraying whom, a role which earned Josh O'Connor an Emmy win 3 years earlier?", "a": "Prince Charles", "alt": ["king charles", "charles", "king charles iii"], "d": "E", "note": "Both played him in “The Crown.”"}
+   ]
+  },
+  {
    "name": "Real night: \"TT\" Trivia Time (Dec 14, 2026)",
    "theme": "Each answer features “TT.” Round 1 at Draught 55, host Diana R.",
    "qs": [
@@ -174,6 +188,7 @@
   }
  ],
  "lists": [
+  {"name": "Real night: states with three borders", "q": "Of the 50 U.S. states, nine of them border THREE and ONLY THREE other U.S. states. In any order, name EIGHT of the nine states that only border three other states. This does NOT include maritime borders with states.", "need": 8, "items": [["California"], ["Connecticut"], ["Delaware"], ["Louisiana"], ["Michigan"], ["New Hampshire"], ["New Jersey"], ["North Dakota"], ["Vermont"]], "note": "Asked Dec 27, 2026 at Little Rebel. Water-only borders are why Michigan (Minnesota) counts and Rhode Island (New York) has only two."},
   {"name": "Real night: one-letter solid elements", "q": "There are 14 elements on the periodic table that have a chemical symbol that is just one letter. Of those 14, four are gases at room temperature: hydrogen (H), nitrogen (N), oxygen (O), and fluorine (F). Name EIGHT of the TEN chemical elements that are solid at room temperature and have a one-letter chemical symbol. You must give the element's name, not just its symbol.", "need": 8, "items": [["Boron"], ["Carbon"], ["Phosphorus"], ["Sulfur", "sulphur"], ["Potassium"], ["Vanadium"], ["Yttrium"], ["Iodine"], ["Tungsten", "wolfram"], ["Uranium"]], "note": "Asked Dec 14, 2026 at Draught 55. Symbols: B, C, P, S, K, V, Y, I, W, U."},
   {"name": "Real night: one-area-code states", "q": "In 2017, Idaho added a second area code to their original one established in 1947. However, there are still eleven states that only use one area code. In ANY ORDER, please list EIGHT of the eleven states that only use one area code for their phone numbers. Please note that Washington D.C. is not a state.", "need": 8, "items": [["Rhode Island"], ["Alaska"], ["Montana"], ["New Hampshire"], ["North Dakota"], ["South Dakota"], ["Vermont"], ["Wyoming"], ["Hawaii"], ["Delaware"], ["Maine"]], "note": "Asked Dec 8, 2026 at BarDough. Share of the 13 teams that got each: Rhode Island 77%; Alaska, Montana, New Hampshire, North Dakota, South Dakota, Vermont, Wyoming 62% each; Hawaii 54%; Delaware 38%; Maine 31%. 23% of teams got all 8."},
   { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },
