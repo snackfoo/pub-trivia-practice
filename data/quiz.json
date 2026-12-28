@@ -1,6 +1,64 @@
 {
  "rounds": [
   {
+   "name": "Real night: Cardinal Directions (Dec 27, 2026)",
+   "theme": "Every question or answer has North, South, East or West in it. Round 1 at Little Rebel, host Ethan H.",
+   "qs": [
+    {"q": "How many U.S. states have North, South, East or West in their names?", "a": "5", "alt": ["five"], "d": "E", "note": "North Carolina, South Carolina, North Dakota, South Dakota and West Virginia."},
+    {"q": "What naturally fruit-flavored whiskey liqueur was invented in New Orleans in 1874 and today is owned by the Sazerac Company?", "a": "Southern Comfort", "alt": ["soco"], "d": "E"},
+    {"q": "The 2026 Netflix mini-series adaptation of John Steinbeck's “East of Eden” is created by what actress, whose grandfather directed the 1955 film?", "a": "Zoe Kazan", "alt": ["kazan"], "d": "H", "note": "Her grandfather was Elia Kazan."},
+    {"q": "The National Football Conference is made up of 16 teams divided into 4 divisions. For half a point each: Please name any 2 of the 4 teams currently in the NFC North.", "a": "Any two of: Chicago Bears, Detroit Lions, Green Bay Packers, Minnesota Vikings", "need": 2, "items": [["Chicago Bears", "bears", "chicago"], ["Detroit Lions", "lions", "detroit"], ["Green Bay Packers", "packers", "green bay"], ["Minnesota Vikings", "vikings", "minnesota"]], "d": "E"},
+    {"q": "George Eastman trademarked what company name in 1888, a nonsense word which he invented because he found the letter “K” to be “strong and incisive”?", "a": "Kodak", "alt": ["eastman kodak"], "d": "E", "note": "The direction is hidden in EASTman."},
+    {"q": "What actress who won an Oscar for her performance as Anita in the 1961 movie “West Side Story”, returned 60 years later in the remake as the character Valentina?", "a": "Rita Moreno", "alt": ["moreno"], "d": "E"},
+    {"q": "What New York City Subway station in the Financial District is the southern terminus for the 1 and W trains?", "a": "South Ferry", "alt": ["whitehall street", "whitehall st", "whitehall"], "d": "M", "note": "The W platforms in the same complex are signed Whitehall St."},
+    {"q": "Dominic West was nominated in 2024 for an Emmy Award for Outstanding Lead Actor in a Drama Series for portraying whom, a role which earned Josh O'Connor an Emmy win 3 years earlier?", "a": "Prince Charles", "alt": ["king charles", "charles", "king charles iii"], "d": "E", "note": "Both played him in “The Crown.”"}
+   ]
+  },
+  {
+   "name": "Real night: \"SH\"hhhhhh! (Dec 27, 2026)",
+   "theme": "Each correct answer features a word or words that start with “SH.” Round 2 at Little Rebel.",
+   "qs": [
+    {"q": "Who has co-written and performed lead vocals on the official FIFA World Cup songs for the 2010 and 2026 tournaments?", "a": "Shakira", "d": "E", "note": "“Waka Waka (This Time for Africa)” was the 2010 song; “Dai Dai” with Burna Boy was 2026."},
+    {"q": "The 2026 stop motion animated movie with the subtitle “The Beast of Mossy Bottom” is the third feature film from Aardman Animations to star what title ungulate?", "a": "Shaun the Sheep", "alt": ["shaun"], "d": "E"},
+    {"q": "The Adler Planetarium, Shedd Aquarium and Field Museum of Natural History are part of Chicago's Museum Campus located on what expressway that runs alongside Lake Michigan?", "a": "Lake Shore Drive", "alt": ["lakeshore drive", "shore drive", "dusable lake shore drive", "lsd"], "d": "M", "note": "Officially Jean Baptiste Point DuSable Lake Shore Drive since 2021."},
+    {"q": "Fill in the blank: The _____ of Theseus is a thought experiment that asks: “If all of the original parts of an object have been replaced, does it fundamentally remain the same object?”", "a": "Ship", "alt": ["ship of theseus"], "d": "E"},
+    {"q": "Today known for their affordable soft drinks, what beverage company was founded in 1889 as a mineral water brand named for a stratovolcano in the Cascade mountains in California?", "a": "Shasta", "d": "M"},
+    {"q": "What musician was nominated for a Grammy Award for his 1996 debut single “Barely Breathing” and went on to win multiple Tony Awards for his work on the musical “Spring Awakening”?", "a": "Duncan Sheik", "alt": ["sheik"], "d": "H"},
+    {"q": "What popular Middle Eastern street food consists of meat cut into thin slices, stacked in an inverted cone, and roasted on a slow-turning vertical spit? In a post-credits scene from “The Avengers” the heroes dine on this dish.", "a": "Shawarma", "alt": ["shwarma", "schwarma"], "d": "E"},
+    {"q": "The northernmost region of the United Kingdom, what Scottish archipelago lends its name to a breed of small pony and a breed of sheepdog?", "a": "Shetland", "alt": ["shetland islands", "shetlands"], "d": "E"}
+   ]
+  },
+  {
+   "name": "Real night: It's Raining ... Movies! (Dec 27, 2026)",
+   "theme": "Picture round at the bar: ten rainy movie scenes, name the movie. The venue's photos aren't reproduced; each clue describes the photo. Answers are my identification of the stills.",
+   "qs": [
+    {"q": "Picture 1: Clint Eastwood stands soaked and heartbroken in a small Iowa town, hoping a farm wife will leave with him (1995). Name the movie.", "a": "The Bridges of Madison County", "alt": ["bridges of madison county", "madison county"], "d": "M"},
+    {"q": "Picture 2: A drenched news anchor in a raincoat, arms flung wide in front of a wall of clocks, tells viewers he's mad as hell (1976). Name the movie.", "a": "Network", "d": "M", "note": "Peter Finch as Howard Beale."},
+    {"q": "Picture 3: Seen from above, a shirtless escaped convict stands in a creek and raises his arms to the rain (1994). Name the movie.", "a": "The Shawshank Redemption", "alt": ["shawshank redemption", "shawshank"], "d": "E"},
+    {"q": "Picture 4: A red-masked hero hangs upside down in an alley for a rain-soaked kiss with Mary Jane (2002). Name the movie.", "a": "Spider-Man", "alt": ["spiderman", "spider man"], "d": "E"},
+    {"q": "Picture 5: In black and white, warriors with swords and spears fight bandits in a muddy, rain-lashed village, directed by Akira Kurosawa (1954). Name the movie.", "a": "Seven Samurai", "alt": ["7 samurai"], "d": "M"},
+    {"q": "Picture 6: A man in a suit and hat swings from a lamppost, his umbrella closed, on a studio-built street (1952). Name the movie.", "a": "Singin' in the Rain", "alt": ["singing in the rain", "singin in the rain"], "d": "E"},
+    {"q": "Picture 7: A computer programmer in a yellow raincoat, smuggling stolen embryos, spreads his arms at something in the jungle (1993). Name the movie.", "a": "Jurassic Park", "d": "E", "note": "Wayne Knight as Dennis Nedry, about to meet the Dilophosaurus."},
+    {"q": "Picture 8: A bloodied, white-haired replicant on a rooftop says that his memories will be lost “like tears in rain” (1982). Name the movie.", "a": "Blade Runner", "alt": ["bladerunner"], "d": "E", "note": "Rutger Hauer as Roy Batty."},
+    {"q": "Picture 9: A girl with a red umbrella waits at a bus stop next to a huge, furry forest spirit in this Studio Ghibli film (1988). Name the movie.", "a": "My Neighbor Totoro", "alt": ["totoro", "my neighbour totoro"], "d": "E"},
+    {"q": "Picture 10: A father and son wade through their flooded semi-basement home in Seoul, in this Best Picture winner (2019). Name the movie.", "a": "Parasite", "d": "E"}
+   ]
+  },
+  {
+   "name": "Real night: Missing (Dec 27, 2026)",
+   "theme": "Every question is about something or someone missing. Last round at Little Rebel; two were multiple choice at the bar.",
+   "qs": [
+    {"q": "A journey to San Antonio in order to recover a missing bicycle said to be in the basement of the Alamo is the plot of a 1985 comedy directed by Tim Burton starring what character played by Paul Reubens?", "a": "Pee-wee Herman", "alt": ["pee wee", "peewee herman", "peewee"], "d": "E", "note": "The film is “Pee-wee's Big Adventure.”"},
+    {"q": "What actress received an Emmy nomination for her role as Marissa Irvine whose son goes missing after a playdate in the 2025 Peacock miniseries “All Her Fault”?", "a": "Sarah Snook", "alt": ["snook"], "d": "M"},
+    {"q": "Among the several fossils considered to be the “missing link” of human evolution between ape and man include a fossil discovered in 1974 by Donald Johanson in Ethiopia that was given what name, referring to a Beatles song that played repeatedly at the camp site?", "a": "Lucy", "choices": ["Eleanor", "Lucy", "Michelle", "Penny"], "d": "E", "note": "From “Lucy in the Sky with Diamonds.”"},
+    {"q": "In 1966, the Jules Rimet trophy, the trophy awarded to the winner of what sporting event, was briefly stolen and held for ransom? While taking a walk, an Englishman and his dog Pickles were credited with finding the missing trophy near a parked car in London.", "a": "FIFA World Cup", "alt": ["world cup"], "d": "E"},
+    {"q": "What 2012 epistolary novel by Maria Semple centers on an agoraphobic woman who disappears before a planned trip to Antarctica with her teenage daughter? Cate Blanchett played the titular woman in a 2019 film adaptation.", "a": "Where'd You Go, Bernadette", "alt": ["whered you go bernadette", "where did you go bernadette", "bernadette"], "d": "M"},
+    {"q": "The music video for what Grammy-winning 1994 song by the band Soul Asylum featured images of real children and teenagers who were reported missing, which resulted in several resolved cases after the release of the video?", "a": "Runaway Train", "d": "M"},
+    {"q": "In a newsworthy heist in October 2025 where pieces of the French Crown Jewels were stolen and still have yet to be recovered, thieves entered the Louvre museum dressed up as what before escaping within ten minutes with the jewels?", "a": "Construction workers", "choices": ["Tourists", "Construction workers", "University students", "Custodians"], "d": "E"},
+    {"q": "Politician Jacinda Ardern and actor Rhys Darby appeared in a 2018 tourism video joking about the somewhat common omission of what country from many maps, largely due to the accepted use of the Mercator projection with Europe in the center?", "a": "New Zealand", "alt": ["nz"], "d": "E"}
+   ]
+  },
+  {
    "name": "Real night: \"TT\" Trivia Time (Dec 14, 2026)",
    "theme": "Each answer features “TT.” Round 1 at Draught 55, host Diana R.",
    "qs": [
@@ -174,6 +232,7 @@
   }
  ],
  "lists": [
+  {"name": "Real night: states with three borders", "q": "Of the 50 U.S. states, nine of them border THREE and ONLY THREE other U.S. states. In any order, name EIGHT of the nine states that only border three other states. This does NOT include maritime borders with states.", "need": 8, "items": [["California"], ["Connecticut"], ["Delaware"], ["Louisiana"], ["Michigan"], ["New Hampshire"], ["New Jersey"], ["North Dakota"], ["Vermont"]], "note": "Asked Dec 27, 2026 at Little Rebel. Water-only borders are why Michigan (Minnesota) counts and Rhode Island (New York) has only two."},
   {"name": "Real night: one-letter solid elements", "q": "There are 14 elements on the periodic table that have a chemical symbol that is just one letter. Of those 14, four are gases at room temperature: hydrogen (H), nitrogen (N), oxygen (O), and fluorine (F). Name EIGHT of the TEN chemical elements that are solid at room temperature and have a one-letter chemical symbol. You must give the element's name, not just its symbol.", "need": 8, "items": [["Boron"], ["Carbon"], ["Phosphorus"], ["Sulfur", "sulphur"], ["Potassium"], ["Vanadium"], ["Yttrium"], ["Iodine"], ["Tungsten", "wolfram"], ["Uranium"]], "note": "Asked Dec 14, 2026 at Draught 55. Symbols: B, C, P, S, K, V, Y, I, W, U."},
   {"name": "Real night: one-area-code states", "q": "In 2017, Idaho added a second area code to their original one established in 1947. However, there are still eleven states that only use one area code. In ANY ORDER, please list EIGHT of the eleven states that only use one area code for their phone numbers. Please note that Washington D.C. is not a state.", "need": 8, "items": [["Rhode Island"], ["Alaska"], ["Montana"], ["New Hampshire"], ["North Dakota"], ["South Dakota"], ["Vermont"], ["Wyoming"], ["Hawaii"], ["Delaware"], ["Maine"]], "note": "Asked Dec 8, 2026 at BarDough. Share of the 13 teams that got each: Rhode Island 77%; Alaska, Montana, New Hampshire, North Dakota, South Dakota, Vermont, Wyoming 62% each; Hawaii 54%; Delaware 38%; Maine 31%. 23% of teams got all 8."},
   { "q": "According to the US Census Bureau, Michigan is the 11th-largest US state by total area, at about 96,700 square miles. Name any eight of the ten states that are larger.", "need": 8, "items": [ [ "Alaska" ], [ "Texas" ], [ "California" ], [ "Montana" ], [ "New Mexico" ], [ "Arizona" ], [ "Nevada" ], [ "Colorado" ], [ "Wyoming" ], [ "Oregon" ] ], "note": "In order: Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada, Colorado, Wyoming, Oregon. Michigan ranks 11th because of its Great Lakes water area." },

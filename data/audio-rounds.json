@@ -1,5 +1,21 @@
 [
  {
+  "id": "real-2026-12-27",
+  "title": "Real night: Zero to Hero (Dec 27, 2026)",
+  "theme": "Music Round: Zero to Hero. Name the band or solo artist, except where a track asks something else.",
+  "ask": "artist",
+  "tracks": [
+   {"artist": "Taylor Swift", "song": "Patient Zero", "year": 2026, "hint": "", "search": "Taylor Swift Patient Zero"},
+   {"artist": "Foo Fighters", "song": "My Hero", "year": 1997, "hint": "", "search": "Foo Fighters My Hero"},
+   {"artist": "The Weeknd", "song": "Less Than Zero", "year": 2022, "hint": "Song title is a best guess; it wasn't caught at the bar", "search": "The Weeknd Less Than Zero"},
+   {"artist": "David Bowie", "song": "Heroes", "year": 1977, "hint": "", "search": "David Bowie Heroes"},
+   {"q": "This “Zero to Hero” song is from what 1997 animated movie?", "a": "Hercules", "artist": "The Muses", "song": "Zero to Hero", "year": 1997, "hint": "", "album": "Hercules", "search": "Zero to Hero Hercules soundtrack"},
+   {"q": "This “Zero to Hero” song is from what 2025 video game adaptation?", "a": "A Minecraft Movie", "artist": "BENEE", "song": "Zero to Hero", "year": 2025, "hint": "", "album": "Minecraft", "search": "BENEE Zero to Hero Minecraft"},
+   {"artist": "Yeah Yeah Yeahs", "song": "Zero", "year": 2009, "hint": "", "search": "Yeah Yeah Yeahs Zero"},
+   {"artist": "Bonnie Tyler", "song": "Holding Out for a Hero", "year": 1984, "hint": "", "search": "Bonnie Tyler Holding Out for a Hero"}
+  ]
+ },
+ {
   "id": "real-2026-12-14",
   "title": "Real night: BALL (Dec 14, 2026)",
   "theme": "Music Round: BALL. Every song title has “ball” in it; name the artist.",

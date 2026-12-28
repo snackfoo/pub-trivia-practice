@@ -126,7 +126,8 @@ function jsonp(url){
     document.head.appendChild(s);
   });
 }
-function pick(list, t, a, n){
+function pick(list, t, a, n, al){
+  if(t.album){ const hit = list.find(x=>norm(al(x)).includes(norm(t.album)) && norm(n(x)).startsWith(norm(t.song))); if(hit) return hit; }
   const okA = x => norm(a(x)).includes(norm(t.artist).slice(0,6));
   const okS = x => norm(n(x)).includes(norm(t.song).slice(0,6));
   return list.find(x=>okA(x)&&okS(x)) || list.find(okA);
@@ -135,12 +136,12 @@ async function findClip(t){
   const q = t.search || (t.artist+' '+t.song);
   try{
     const d = await jsonp('https://itunes.apple.com/search?entity=song&limit=15&country=US&term='+encodeURIComponent(q));
-    const hit = pick((d.results||[]).filter(x=>x.previewUrl), t, x=>x.artistName, x=>x.trackName);
+    const hit = pick((d.results||[]).filter(x=>x.previewUrl), t, x=>x.artistName, x=>x.trackName, x=>x.collectionName);
     if(hit) return hit.previewUrl;
   }catch(e){}
   try{
     const d = await jsonp('https://api.deezer.com/search?output=jsonp&q='+encodeURIComponent(q));
-    const hit = pick((d.data||[]).filter(x=>x.preview), t, x=>x.artist&&x.artist.name, x=>x.title);
+    const hit = pick((d.data||[]).filter(x=>x.preview), t, x=>x.artist&&x.artist.name, x=>x.title, x=>x.album&&x.album.title);
     if(hit) return hit.preview;
   }catch(e){}
   return null;
@@ -164,8 +165,9 @@ function render(){
           <button data-rev="${i}">Reveal</button>
         </div></div>
       <div class="prog"><i id="p${i}"></i></div>
+      ${t.q?`<div>${esc(t.q)}</div>`:''}
       <div class="fields">
-        <input data-f="a" data-i="${i}" placeholder="Artist${R.ask==='song'?' (bonus)':''}" aria-label="Artist, track ${i+1}" autocomplete="off">
+        <input data-f="a" data-i="${i}" placeholder="${t.q?'Answer':'Artist'}${R.ask==='song'?' (bonus)':''}" aria-label="${t.q?'Answer':'Artist'}, track ${i+1}" autocomplete="off">
         <input data-f="s" data-i="${i}" placeholder="Song${R.ask==='song'?'':' (bonus)'}" aria-label="Song, track ${i+1}" autocomplete="off">
       </div>
       <div class="hint" id="h${i}" hidden></div>
@@ -180,13 +182,13 @@ function showHint(i){ S.h[i]=true; const h=$('h'+i); h.hidden=false; h.textConte
 function reveal(i){
   const t=R.tracks[i], g=S.g[i];
   S.r[i]=true;
-  if(S.m[i].a==null) S.m[i].a = close(g.a, t.artist);
+  if(S.m[i].a==null) S.m[i].a = close(g.a, t.a||t.artist);
   if(S.m[i].s==null) S.m[i].s = close(g.s, t.song);
   const a=$('a'+i); a.hidden=false;
-  a.innerHTML = `<div><b>${esc(t.artist)}</b>, “${esc(t.song)}”${t.year?' ('+esc(t.year)+')':''}</div>
+  a.innerHTML = `<div>${t.a?`<b>${esc(t.a)}</b>: `:''}<b>${esc(t.artist)}</b>, “${esc(t.song)}”${t.year?' ('+esc(t.year)+')':''}</div>
     <div class="small">
-     <button class="mk y ${S.m[i].a?'on':''}" data-mk="${i}" data-k="a" data-v="1">Artist right</button>
-     <button class="mk n ${S.m[i].a?'':'on'}" data-mk="${i}" data-k="a" data-v="0">Artist wrong</button>
+     <button class="mk y ${S.m[i].a?'on':''}" data-mk="${i}" data-k="a" data-v="1">${t.q?'Answer':'Artist'} right</button>
+     <button class="mk n ${S.m[i].a?'':'on'}" data-mk="${i}" data-k="a" data-v="0">${t.q?'Answer':'Artist'} wrong</button>
      <button class="mk y ${S.m[i].s?'on':''}" data-mk="${i}" data-k="s" data-v="1">Song right</button>
      <button class="mk n ${S.m[i].s?'':'on'}" data-mk="${i}" data-k="s" data-v="0">Song wrong</button>
     </div>`;
